@@ -5,11 +5,13 @@
   "description": "APF·Monitor Abo-Backend — Scaffold, noch nicht deployt (kein echter Stripe-Account hinterlegt).",
   "type": "module",
   "scripts": {
-    "start": "node index.js"
+    "start": "node index.js",
+    "crawl": "node crawler.js"
   },
   "engines": { "node": ">=18" },
   "dependencies": {
     "express": "^4.19.2",
-    "stripe": "^16.2.0"
+    "stripe": "^16.2.0",
+    "cheerio": "^1.0.0"
   }
 }
