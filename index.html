@@ -529,7 +529,7 @@ document.addEventListener('DOMContentLoaded', () => {
   </div>
   <div class="masthead-bottom">
     <span class="masthead-sources">Cochrane · IQWiG · AWMF · ZQP · DNQP · RKI · JBI · PubMed · BMG · MD-Bund · LIVIVO · ICN · Gesetze.de</span>
-    <span class="issue-badge" id="issue-num">STATISCHE AUSGABE</span>
+    <span class="issue-badge" id="issue-num">TÄGLICH GEPRÜFT</span>
   </div>
 </header>
 
@@ -540,7 +540,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <rect y="0" width="18" height="2" rx="1"/><rect y="6" width="14" height="2" rx="1"/><rect y="12" width="10" height="2" rx="1"/>
     </svg>
   </button>
-  <div id="status-bar">KEINE LIVE-RECHERCHE · STATISCHE INHALTE</div>
+  <div id="status-bar">TÄGLICHER QUELLEN-CHECK (HASH-VERGLEICH) · KEINE KI-GENERIERUNG</div>
 </div>
 
 <!-- OVERLAY -->
@@ -556,7 +556,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="sidebar-title">Über APF·Monitor</div>
     </div>
     <div class="sidebar-list" id="sidebar-list">
-      APF·Monitor ist eine statische, redaktionell kuratierte Fachübersicht für die ambulante Pflege — keine automatisierte Recherche, keine KI-generierten Inhalte, keine externe API-Anbindung. Alle Angaben entstanden auf Basis öffentlich zugänglicher Primärquellen (DNQP, RKI, AWMF, MD-Bund u. a.), siehe Quellenangabe je Beitrag.
+      APF·Monitor ist eine redaktionell kuratierte Fachübersicht für die ambulante Pflege. Ausgewählte Primärquellen (aktuell: PNOG-Gesetzgebungsverfahren) werden täglich automatisiert per Hash-Vergleich auf Änderungen geprüft — das meldet nur "hier hat sich etwas geändert", es generiert oder verändert keinen Beitragstext. Jede Aktualisierung bleibt redaktionell von Hand geschrieben: keine KI-generierten Inhalte, keine externe API-Anbindung. Alle Angaben entstanden auf Basis öffentlich zugänglicher Primärquellen (DNQP, RKI, AWMF, MD-Bund u. a.), siehe Quellenangabe je Beitrag.
     </div>
     <div class="sidebar-footer">
       APF·Monitor
@@ -609,7 +609,7 @@ const CATEGORIES = [
 ];
 
 /* ═══════════════════════════════════════════
-   STATISCHE AUSGABE (kuratiert, keine Live-Recherche)
+   REDAKTIONELL KURATIERTE AUSGABE (Primärquellen-Check läuft täglich via server/crawler.js, Inhalt bleibt von Hand geschrieben)
 ═══════════════════════════════════════════ */
 function buildStaticEdition() {
   return {
@@ -744,7 +744,7 @@ function renderJournal(data) {
   // Hinweis: ehrliche Kennzeichnung statt impliziter Live-Recherche
   const notice = document.createElement('div');
   notice.className = 'static-notice';
-  notice.textContent = `Statische, redaktionell kuratierte Ausgabe · Stand: ${data.stand} · keine automatisierte Live-Recherche, keine KI-Generierung`;
+  notice.textContent = `Redaktionell kuratierte Ausgabe · Stand: ${data.stand} · Primärquellen werden täglich auf Änderungen geprüft (Hash-Vergleich), Inhalte bleiben von Hand geschrieben — keine KI-Generierung`;
   cont.appendChild(notice);
 
   // Header
@@ -924,7 +924,7 @@ Zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtun
 <p style="color:#aaa;margin-bottom:1rem;font-size:.62rem;">APF·Monitor verarbeitet personenbezogene Daten auf Basis von Art. 6 DSGVO ausschließlich im erforderlichen Umfang. Der Dienst ist technisch so konzipiert, dass keine Daten auf externen Servern des Anbieters gespeichert werden.</p>
 
 <p style="color:#ccc;font-size:.64rem;margin-bottom:.5rem;font-weight:700;">3. Keine Server-seitige Datenerhebung</p>
-<p style="color:#aaa;margin-bottom:1rem;font-size:.62rem;">Der APF·Monitor wird als statische HTML-Anwendung ausgeliefert, ohne Backend und ohne externe API-Anbindung. Es werden keine Cookies, Tracking-Technologien, Analyse-Dienste oder serverseitige Protokolldateien durch den Anbieter eingesetzt. Etwaige Zugriffsprotokolle entstehen ausschließlich beim Hosting-Anbieter nach dessen eigenen Datenschutzbestimmungen.</p>
+<p style="color:#aaa;margin-bottom:1rem;font-size:.62rem;">Die im Browser ausgelieferte Seite ist eine statische HTML-Anwendung ohne Backend-Anbindung im Browser — Ihr Gerät kommuniziert zu keinem Zeitpunkt mit einem Server des Anbieters. Es werden keine Cookies, Tracking-Technologien oder Analyse-Dienste eingesetzt. Serverseitig läuft ausschließlich ein technischer Dienst, der öffentliche Gesetzgebungsseiten (z.&nbsp;B. des Bundesgesundheitsministeriums) auf Änderungen prüft (reiner Textvergleich, keine KI) — dieser Dienst verarbeitet keine personenbezogenen Daten von Besucherinnen und Besuchern dieser Seite. Etwaige Zugriffsprotokolle entstehen ausschließlich beim Hosting-Anbieter nach dessen eigenen Datenschutzbestimmungen.</p>
 
 <p style="color:#ccc;font-size:.64rem;margin-bottom:.5rem;font-weight:700;">4. Rechte der betroffenen Personen (Art. 15–22 DSGVO)</p>
 <ul style="color:#aaa;font-size:.62rem;padding-left:1.2rem;margin-bottom:1rem;line-height:2;">
