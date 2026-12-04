@@ -121,6 +121,23 @@
     Faktencheck-Muster (`Projekte/yna-digital`) wäre der nächste technische
     Schritt, sobald René das priorisiert.
 
+## Nachtrag 2026-12-04 (2) — Zeitungsstil-Redesign umgesetzt + Update-Banner-Bug behoben
+- René-Entscheidung aus dem Mockup-Vergleich: Variante A (mehrspaltiges
+  Zeitungslayout), ohne Kacheln. Vollständig umgesetzt: Leitartikel mit
+  Drop-Cap/Spaltenfluss, alle 9 Kategorien als Rubriken mit 2-Spalten-
+  Artikel-Grid. Kein Inhalt verloren (summary/practice/source je Beitrag
+  erhalten), Pro/Free-Gating ins neue Layout übernommen.
+- **Echter Bug gefunden + behoben (René-Meldung „Aktualisierung poppt immer
+  wieder auf"):** `APF_VERSION` war als Konstante hartkodiert im Script und
+  verglich sich gegen das `<meta name="apf-version">`-Tag — seit meinem
+  PWA-Update driftete der hartkodierte Wert vom Tag weg, der Update-Banner
+  feuerte dadurch nach jedem Reload erneut. Fix: Version wird jetzt live aus
+  dem Meta-Tag gelesen, keine zweite Quelle mehr.
+- Live + lokal Playwright-verifiziert (0 Konsolenfehler außer dem bereits
+  bekannten SSL/sw.js-Fehler durch das selbstsignierte Zertifikat).
+- Commits `7b7daa5` (Redesign+Fix), vorher `9819ae0` (E-Mail-Korrektur auf
+  pflegefaktencheck@gmail.com) — alle deployed.
+
 ## Separat besprochen, noch nicht begonnen
 René hat im Anschluss gefragt, wie die PWA ohne 30%-Store-Provision
 monetarisiert werden kann, und danach direkt beauftragt, die PWA für
