@@ -121,6 +121,45 @@
     Faktencheck-Muster (`Projekte/yna-digital`) wäre der nächste technische
     Schritt, sobald René das priorisiert.
 
+## Nachtrag 2026-12-04 (7) — Agentenkette (testing-qa/security-privacy/devops-infra), Push live, UI-Erweiterungen, Deploy-Gate
+- **René-Direktive "Gib APF allen Agenten [zur Prüfung]"** — strikt sequenzielle
+  Kette begonnen: `testing-qa` → `security-privacy` → `devops-infra` (weitere
+  Agenten noch offen, s. u.).
+- **testing-qa (2 Funde, behoben):** toter `getRegistrations()`-Unregister-
+  Block (`index.html:506-512`, Kommentar "SW deaktiviert") widersprach direkt
+  der neuen SW-Registrierung 490 Zeilen weiter unten — entfernt. SSL-Blocker
+  bestätigt (bekannt, nicht neu).
+- **security-privacy (2 Funde behoben, 2 strukturelle Risiken dokumentiert):**
+  Secret-Vergleich für `/api/push/notify` war nicht timing-sicher (`!==`
+  statt `crypto.timingSafeEqual`) — behoben. `push-subscriptions.json` jetzt
+  mode 0600. Strukturell: (a) Cloud-Routine → Server-Pull-Timer hat kein
+  menschliches Review-Gate, (b) geteilter Root-SSH-Key für alle vServer-Silos
+  (3. dokumentierter Fund nach AERIS/Arcus, kein APF-spezifisches Problem).
+- **devops-infra (alle 5 Infra-Punkte PASS, 2 strukturelle Risiken bewertet):**
+  Empfehlung (a) umsetzen (kleiner Aufwand) → **umgesetzt:** `deploy.sh` hat
+  jetzt ein Whitelist-Diff-Gate (nur erwartete Dateitypen lösen den Live-Sync
+  aus, alles andere stoppt den Sync + loggt eine Warnung, git-Pull selbst
+  bleibt unberührt) — mit echtem Testfall (unerwartete Datei) verifiziert.
+  Empfehlung (b) NICHT APF-spezifisch fixen, sondern als serverweite
+  Entscheidung für alle 5 Silos bündeln — bewusst zurückgestellt.
+  Zusätzlicher eigener Fund umgesetzt: `apf-api.service` lief als root ohne
+  `User=` — jetzt dedizierter Systemnutzer `apf-api` (nologin), Service läuft
+  non-root, Endpoint nach Neustart weiterhin funktionsfähig verifiziert.
+- **UI-Erweiterungen (René-Auftrag, strukturiertes XML-Task-Format):**
+  Schriftgröße A-/A/A+ (1:1-Mechanik von pflege-faktencheck.de übernommen,
+  explizite Referenzquelle), Push-Benachrichtigungen jetzt als echter
+  An/Aus-Toggle-Switch statt Button, Scroll-to-Top-Button (ab 500px sichtbar).
+  PNOG-"Schwerpunkt"-Kurzzeile um konkretes Stichwort (Verhinderungspflege-
+  Ablösung) ergänzt — Volltext war bereits vorher vollständig in der PNOG-
+  Rubrik vorhanden, nur die Kurzübersicht war zu knapp.
+- **Noch offen in der Agentenkette:** `legal-compliance` (PNOG/BEEP/Pflege-
+  mindestlohn-Fakteninhalte unabhängig gegenprüfen), `accessibility-a11y`
+  (neue UI-Elemente: Toggle-Switch/Zahnrad-Panel/Scroll-Button Kontrast +
+  Touch-Targets), `business-finance` (Abo-Preismodell-Konsistenz),
+  `quality-management` (Prozess/Doku-Vollständigkeit dieser sehr langen
+  Session), `product-acceptance` (ganzheitliche Schlussabnahme nach den
+  heutigen strukturellen Änderungen).
+
 ## Nachtrag 2026-12-04 (2) — Zeitungsstil-Redesign umgesetzt + Update-Banner-Bug behoben
 - René-Entscheidung aus dem Mockup-Vergleich: Variante A (mehrspaltiges
   Zeitungslayout), ohne Kacheln. Vollständig umgesetzt: Leitartikel mit
