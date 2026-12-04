@@ -138,6 +138,18 @@
 - Commits `7b7daa5` (Redesign+Fix), vorher `9819ae0` (E-Mail-Korrektur auf
   pflegefaktencheck@gmail.com) — alle deployed.
 
+## Nachtrag 2026-12-04 (3) — Schlagzeile des Tages (PNOG) + Sortierung nach Datum
+- René-Direktive „Schlagzeile des Tages ... wäre ja aktuell das PNOG, sortiere
+  alles nach Veröffentlichung und aktuellen Ständen, auch Vorbereitungsphasen
+  zählen (noch nicht Gesetz)" — umgesetzt: `featured_*` zeigt jetzt den PNOG-
+  Verfahrensstand (vorher QPR, QPR bleibt vollständig in „Recht & Qualität"
+  erhalten). Neue `dateKeyOf()`/`latestDateKey()`-Parser lesen das
+  „[Monat Jahr]"-Tag aus jedem Titel, Rubriken + Beiträge je Rubrik werden
+  danach absteigend sortiert statt in fester Reihenfolge — PNOG (Dezember
+  2026) steht dadurch automatisch vorn, auch weil es „nur" Verfahrensstand
+  und kein geltendes Recht ist.
+- Live + lokal Playwright-verifiziert. Commit `6ca4de8`, deployed.
+
 ## Separat besprochen, noch nicht begonnen
 René hat im Anschluss gefragt, wie die PWA ohne 30%-Store-Provision
 monetarisiert werden kann, und danach direkt beauftragt, die PWA für
