@@ -212,6 +212,41 @@
   dann unter github.com/settings/installations die "Claude"-App für das
   Repo `Renekrieg1401/APF` freigeben.
 
+## Nachtrag 2026-12-04 (6) — Alle APF-relevanten Quellen verifiziert + Crawler/Routine erweitert (René-Direktive "Alles ... verifizieren")
+- **Echter Fund bei der Teaser-Korrektur:** Free-Sperren zeigten nur eine
+  generische Meldung statt echter Verhandlungsinhalte — behoben mit neuem
+  `teaser`-Feld (z. B. Verhinderungspflege-Deckelung/Staffelung jetzt in
+  Klartext sichtbar für alle), plus neuer dritter PNOG-Beitrag "PNOG einfach
+  erklärt" (einfaches Leser-Niveau, für alle sichtbar).
+- **Texte korrigiert (René-Fund: "stimmt überhaupt nicht"):** Badge/Sidebar/
+  Datenschutz behaupteten weiterhin "keine KI-generierten Inhalte" — seit der
+  Cloud-Recherche-Routine nicht mehr korrekt, da ein Claude-Agent bei
+  erkannten Primärquellen-Änderungen jetzt tatsächlich den Beitragstext
+  automatisiert umschreibt. Neue, ehrliche Formulierung: automatisiert, aber
+  streng faktenbasiert/quellenbelegt, keine freie KI-Interpretation/Meinung.
+- **Alle APF-relevanten Primärquellen recherchiert + verifiziert** (nicht nur
+  PNOG): QPR Teil 1a/1b (MD-Bund, 2 PDFs, Stand 30.07.2026), BEEP-Gesetz (BMG,
+  bestätigt in Kraft seit 01.01.2026, voller Verfahrensverlauf
+  Referentenentwurf→Vermittlungsausschuss→Verkündung 29.12.2025 nachgelesen),
+  7. PflegeArbbV/Pflegemindestlohn (gesetze-im-internet.de, Volltext). Dabei
+  echter Inhalts-Fund: die zweite Pflegemindestlohn-Erhöhungsstufe zum
+  01.07.2027 (16,95€/18,26€/21,58€) fehlte bisher komplett — jetzt ergänzt.
+- **Crawler (`server/crawler.js`) auf 5 Quellen erweitert** (PNOG+BEEP+
+  Pflegemindestlohn als HTML-Text-Hash, QPR 1a+1b als PDF-Binär-Hash, analog
+  yna-digital-Vorbild) — lokal UND auf dem Server neu gebaselined, 0 Fehler.
+- **Cloud-Recherche-Routine erweitert** (`trig_01XjhvcH1rNhCiGQ3bokXMRB`,
+  jetzt "APF-Monitor Tagescheck (PNOG/BEEP/Mindestlohn/QPR)"): deckt jetzt
+  alle 4 Themen in einem täglichen Lauf ab, streng pro Thema isoliert
+  (eigene Quelle, eigene erlaubte Beiträge, ein gemeinsamer Commit falls
+  mehrere Themen betroffen sind). `WebSearch` zum Tool-Zugriff ergänzt (für
+  QPR, da PDF-Primärquellen vom Cloud-Agenten nicht zuverlässig textlich
+  auswertbar sind).
+- **Nicht ins automatisierte Monitoring aufgenommen (bewusst):** DNQP-
+  Expertenstandards, AWMF-Leitlinien, WHO/Cochrane-Reviews — das sind
+  klinische Fachstandards mit mehrjährigen Überarbeitungszyklen, kein
+  laufendes Gesetzgebungsverfahren, daher kein täglicher Check-Mehrwert;
+  bei Bedarf jederzeit nachrüstbar.
+
 ## Separat besprochen, noch nicht begonnen
 René hat im Anschluss gefragt, wie die PWA ohne 30%-Store-Provision
 monetarisiert werden kann, und danach direkt beauftragt, die PWA für
