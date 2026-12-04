@@ -828,8 +828,11 @@ function renderJournal(data) {
 }
 
 function isProUser(){
-  // Platzhalter-Check bis Abo-Backend live ist (s. server/) — Default: kein Pro-Zugang.
-  try { return Boolean(localStorage.getItem('apf_pro_subscription_id')); } catch(e){ return false; }
+  // René-Direktive 2026-12-04: Pro-Gate vorerst deaktiviert — kein Abo/Store-
+  // Zugang live, daher alles offen. Gating-Logik bleibt erhalten (nur die
+  // Prüfung selbst liefert `true`), damit sie später ohne Umbau reaktiviert
+  // werden kann, sobald ein echtes Abo/Store-Deployment existiert.
+  return true;
 }
 function esc(s){
   return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
