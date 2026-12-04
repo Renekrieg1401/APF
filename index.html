@@ -613,12 +613,12 @@ const CATEGORIES = [
 ═══════════════════════════════════════════ */
 function buildStaticEdition() {
   return {
-    featured_title:`[Juni 2026] QPR ambulant Teil 1a + 1b tritt am 01. Juli 2026 in Kraft — letzte Vorbereitungsphase`,
-    featured_summary:`Der MD-Bund ersetzt zum 01. Juli 2026 die seit Januar 2021 geltende QPR ambulant vollständig durch zwei neue Richtlinienteile: QPR Teil 1a (ambulante Pflegedienste inkl. AKI und psychiatrische HKP) und QPR Teil 1b (ambulante Betreuungsdienste nach §71 Abs.1a SGB XI). Die neue Systematik bewertet Pflegequalität erstmals personenbezogen und kriteriengestützt auf einer A–D-Skala statt nach dem alten Punktesystem — Qualitätsunterschiede zwischen Diensten werden für Verbraucher künftig transparent vergleichbar. Zeitgleich tritt die neue Qualitätsdarstellungsvereinbarung (QDVA Teil 1a) in Kraft, die die bisherige Transparenzvereinbarung von 2015 ablöst. Die Veröffentlichung der Maßstäbe und Grundsätze (§113 SGB XI) im Bundesanzeiger ist für Juni 2026 vorgesehen.`,
-    featured_practice:`Laden Sie QPR Teil 1a und 1b sofort unter md-bund.de herunter. Führen Sie vor dem 01. Juli 2026 eine interne Begehung anhand der neuen A–D-Kriterien durch. Dokumentationsstrukturen, Risikoassessments und Maßnahmenpläne müssen auf die neue personenbezogene Prüflogik ausgerichtet sein — "Weiter so" bei der Dokumentation birgt reale Prüfungsrisiken.`,
-    featured_source:`MD-Bund: QPR ambulante Pflege Teil 1a + 1b, gültig ab 01.07.2026 (md-bund.de); DBFK: Maßstäbe und Grundsätze §113 SGB XI, Inkrafttreten 01.07.2026, Bundesanzeiger-Veröffentlichung Juni 2026 (dbfk-unternehmer.de); AOK Gesundheitspartner: QPR ambulant ab Juli 2026 (aok.de/gp)`,
+    featured_title:`[Dezember 2026] PNOG: Bundestag 1. Lesung + Bundesrat 1. Durchgang absolviert — noch KEIN geltendes Recht`,
+    featured_summary:`Das Pflegeneuordnungsgesetz (PNOG) hat den Gesetzgebungsprozess fortgesetzt: Referentenentwurf 05.06.2026 → Kabinettsbeschluss 30.09.2026 → Bundestag 1. Lesung 05.11.2026 → Bundesrat 1. Durchgang 20.11.2026. Die BMG-Gesetzesseite führt das Verfahren weiterhin als „laufend" — weitere Bundestagslesungen, der Bundesrat-2.-Durchgang und die Verkündung sind dort noch ohne Datum. Das PNOG ist damit zum jetzigen Stand noch kein verabschiedetes Gesetz; jede Zahl/Frist kann sich bis zur Verkündung ändern.`,
+    featured_practice:`Noch keine Vertrags- oder Abrechnungsänderungen auf Basis des PNOG vornehmen — der Entwurf ist noch nicht verkündet. Verfahrensstand monatlich auf bundesgesundheitsministerium.de (Suchbegriff „Pflegeneuordnungsgesetz") gegenprüfen, da sich Inkrafttretens-Zeitpunkte noch verschieben können.`,
+    featured_source:`BMG: Pflegeneuordnungsgesetz (PNOG), Verfahrensstand, Stand 20.11.2026 (bundesgesundheitsministerium.de, primär); PNOG-Referentenentwurf, BMG, 05.06.2026 (primär)`,
     stand:'Dezember 2026', stat_studies:15, stat_findings:18, stat_sources:10,
-    stat_category:`QPR ambulant neu ab 01.07.2026 · Pflegemindestlohn +2,6% · BEEP-Befugnisse`,
+    stat_category:`PNOG-Gesetzgebungsverfahren laufend · QPR ambulant neu ab 01.07.2026 · Pflegemindestlohn +2,6%`,
     categories:{
       recht:[
         {title:`[Juni 2026] QPR Teil 1a + 1b: Stichtag 01. Juli 2026 — Prüfsystematik komplett neu`,
@@ -719,6 +719,24 @@ function buildStaticEdition() {
 /* ═══════════════════════════════════════════
    RENDER JOURNAL
 ═══════════════════════════════════════════ */
+const MONTHS_DE = {januar:0,februar:1,märz:2,maerz:2,april:3,mai:4,juni:5,juli:6,august:7,september:8,oktober:9,november:10,dezember:11};
+// Extrahiert einen sortierbaren Monats-/Jahreswert aus dem "[Monat Jahr]"-Tag im Titel —
+// René-Direktive "sortiere alles nach Veröffentlichung": neueste Beiträge (z.B. PNOG
+// Dezember 2026) zuerst, unabhängig vom Verkündungsstatus (auch Vorbereitungsphasen zählen).
+function dateKeyOf(title){
+  const m = (title||'').match(/\[([^\]]+)\]/);
+  if(!m) return -1;
+  const tag = m[1].toLowerCase();
+  const yearMatch = tag.match(/(\d{4})/);
+  const year = yearMatch ? parseInt(yearMatch[1],10) : 2026;
+  let monthIdx = 0;
+  for(const name in MONTHS_DE){ if(tag.includes(name)){ monthIdx = MONTHS_DE[name]; break; } }
+  return year*12 + monthIdx;
+}
+function latestDateKey(findings){
+  return (findings||[]).reduce((max,f) => Math.max(max, dateKeyOf(f.title)), -1);
+}
+
 function renderJournal(data) {
   const cont = document.getElementById('journal-content');
   cont.innerHTML = '';
@@ -745,7 +763,7 @@ function renderJournal(data) {
   if(data.featured_title) {
     const lead = document.createElement('div');
     lead.innerHTML = `
-      <div class="lead-kicker">★ Leitartikel · Redaktioneller Schwerpunkt</div>
+      <div class="lead-kicker">★ Schlagzeile des Tages</div>
       <div class="lead-headline">${esc(data.featured_title)}</div>
       <div class="lead-byline">Redaktion APF·Monitor</div>
       <div class="lead-cols">
@@ -756,9 +774,12 @@ function renderJournal(data) {
     cont.appendChild(lead);
   }
 
-  // Kategorien als Zeitungs-Rubriken (keine Kacheln — Spalten/Artikel-Layout)
-  CATEGORIES.forEach(cat => {
-    const findings = (data.categories||{})[cat.id]||[];
+  // Kategorien als Zeitungs-Rubriken (keine Kacheln — Spalten/Artikel-Layout),
+  // sortiert nach Veröffentlichungsdatum (neueste Rubrik zuerst), nicht nach fester Reihenfolge.
+  const sortedCategories = [...CATEGORIES].sort((a,b) =>
+    latestDateKey((data.categories||{})[b.id]) - latestDateKey((data.categories||{})[a.id]));
+  sortedCategories.forEach(cat => {
+    const findings = [...((data.categories||{})[cat.id]||[])].sort((a,b) => dateKeyOf(b.title) - dateKeyOf(a.title));
     let fHtml = '';
     findings.forEach(f => {
       if(f.enacted===false && !isProUser()){
