@@ -20,13 +20,36 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const STATE_FILE = path.join(__dirname, 'crawler-state.json');
 const PENDING_FILE = path.join(__dirname, 'pending-changes.json');
 
-// Beobachtungsliste — nur Quellen, die bereits real abgerufen/verifiziert wurden.
-// Erweiterbar, sobald eine weitere Quelle ebenso verifiziert ist (nicht blind ergänzen).
+// Beobachtungsliste — nur Quellen, die bereits real abgerufen/verifiziert wurden
+// (Stand 04.12.2026). Erweiterbar, sobald eine weitere Quelle ebenso verifiziert
+// ist (nicht blind ergänzen). type:'html' → Text-Hash (cheerio), type:'pdf' →
+// Binär-Hash der Rohdatei (kein Text-Parsing, reiner "Datei hat sich geändert"-Radar,
+// analog yna-digital/server/scrapers/binaryHash.js).
 const WATCHLIST = [
   {
-    id: 'bmg_pnog_verfahrensstand',
+    id: 'bmg_pnog_verfahrensstand', type: 'html',
     url: 'https://www.bundesgesundheitsministerium.de/service/gesetze-und-verordnungen/detail/pflegeneuordnungsgesetz-pnog',
     label: 'BMG: Pflegeneuordnungsgesetz (PNOG) — Verfahrensstand',
+  },
+  {
+    id: 'bmg_beep_verfahrensstand', type: 'html',
+    url: 'https://www.bundesgesundheitsministerium.de/service/gesetze-und-verordnungen/detail/gesetz-befugniserweiterung-entbuerokratisierung-pflege',
+    label: 'BMG: BEEP-Gesetz (Befugniserweiterung/Entbürokratisierung Pflege) — Verfahrensstand',
+  },
+  {
+    id: 'pflegearbbv7_volltext', type: 'html',
+    url: 'https://www.gesetze-im-internet.de/pflegearbbv_7/BJNR03A0A0026.html',
+    label: 'gesetze-im-internet.de: 7. PflegeArbbV (Pflegemindestlohn) — Volltext',
+  },
+  {
+    id: 'md_bund_qpr_teil1a_pdf', type: 'pdf',
+    url: 'https://md-bund.de/fileadmin/dokumente/Publikationen/SPV/PV_Qualitaetspruefung/QPR_Teil1a_ambulante_Pflegedienste_2026_07_30.pdf',
+    label: 'MD-Bund: QPR Teil 1a (ambulante Pflegedienste)',
+  },
+  {
+    id: 'md_bund_qpr_teil1b_pdf', type: 'pdf',
+    url: 'https://md-bund.de/fileadmin/dokumente/Publikationen/SPV/PV_Qualitaetspruefung/QPR_Teil1b_ambulante_Betreuungsdienste_2026_07_30.pdf',
+    label: 'MD-Bund: QPR Teil 1b (ambulante Betreuungsdienste)',
   },
 ];
 
@@ -67,12 +90,22 @@ async function checkSource(source, state) {
   if (!res.ok) {
     return { ...source, ok: false, error: 'http_' + res.status };
   }
-  const html = await res.text();
-  const text = extractText(html);
-  const hash = sha256(text);
+
+  let hash, snapshot;
+  if (source.type === 'pdf') {
+    const buf = Buffer.from(await res.arrayBuffer());
+    hash = crypto.createHash('sha256').update(buf).digest('hex');
+    snapshot = `Neues/geändertes PDF unter dieser URL erkannt (${source.label}). Kein Text-Parsing — bitte manuell öffnen: ${source.url}`;
+  } else {
+    const html = await res.text();
+    const text = extractText(html);
+    hash = sha256(text);
+    snapshot = text.slice(0, 2000);
+  }
+
   const prev = state[source.id];
   const changed = Boolean(prev && prev.hash !== hash);
-  return { ...source, ok: true, hash, snapshot: text.slice(0, 2000), changed, firstRun: !prev };
+  return { ...source, ok: true, hash, snapshot, changed, firstRun: !prev };
 }
 
 async function run() {
