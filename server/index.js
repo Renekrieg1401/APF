@@ -7,7 +7,12 @@
 
 import express from 'express';
 import Stripe from 'stripe';
+import webpush from 'web-push';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3010;
 const WITHDRAWAL_DAYS = 14;
 const PRICE_CENTS = 375; // 3,75 €/Monat
@@ -18,6 +23,28 @@ if (!process.env.STRIPE_SECRET_KEY) {
 }
 const stripe = process.env.STRIPE_SECRET_KEY ? new Stripe(process.env.STRIPE_SECRET_KEY) : null;
 const SITE_URL = process.env.SITE_URL || 'http://localhost:8793';
+
+// ── Push-Benachrichtigungen (Web Push, VAPID) ──
+// Scaffold-Teil ist NICHT funktionsfähig ohne echte Keys (Stripe) — der Push-Teil
+// IST ohne weitere externe Accounts voll funktionsfähig, benötigt nur einen
+// vertrauenswürdigen HTTPS-Kontext beim Abonnenten (s. CLAUDE.md § SSL-Blocker).
+const VAPID_PUBLIC_KEY = process.env.VAPID_PUBLIC_KEY || '';
+const VAPID_PRIVATE_KEY = process.env.VAPID_PRIVATE_KEY || '';
+const PUSH_NOTIFY_SECRET = process.env.PUSH_NOTIFY_SECRET || '';
+const SUBS_FILE = path.join(__dirname, 'push-subscriptions.json');
+
+if (VAPID_PUBLIC_KEY && VAPID_PRIVATE_KEY) {
+  webpush.setVapidDetails('mailto:pflegefaktencheck@gmail.com', VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+} else {
+  console.error('VAPID_PUBLIC_KEY/VAPID_PRIVATE_KEY fehlen — .env aus .env.example füllen. Push-Routen liefern 503, bis das gesetzt ist.');
+}
+
+function loadSubs() {
+  try { return JSON.parse(fs.readFileSync(SUBS_FILE, 'utf8')); } catch (_) { return []; }
+}
+function saveSubs(subs) {
+  fs.writeFileSync(SUBS_FILE, JSON.stringify(subs, null, 2) + '\n');
+}
 
 const app = express();
 app.use(express.json());
@@ -112,6 +139,62 @@ app.get('/api/subscription-status', async (req, res) => {
   } catch (err) {
     res.status(404).json({ error: 'subscription_not_found' });
   }
+});
+
+app.get('/api/push/vapid-public-key', (_req, res) => {
+  if (!VAPID_PUBLIC_KEY) return res.status(503).json({ error: 'push_not_configured' });
+  res.json({ publicKey: VAPID_PUBLIC_KEY });
+});
+
+app.post('/api/push/subscribe', (req, res) => {
+  const sub = req.body;
+  if (!sub || !sub.endpoint) return res.status(400).json({ error: 'invalid_subscription' });
+  const subs = loadSubs();
+  if (!subs.some((s) => s.endpoint === sub.endpoint)) {
+    subs.push(sub);
+    saveSubs(subs);
+  }
+  res.json({ status: 'subscribed', total: subs.length });
+});
+
+app.post('/api/push/unsubscribe', (req, res) => {
+  const { endpoint } = req.body || {};
+  if (!endpoint) return res.status(400).json({ error: 'endpoint_required' });
+  const subs = loadSubs().filter((s) => s.endpoint !== endpoint);
+  saveSubs(subs);
+  res.json({ status: 'unsubscribed', total: subs.length });
+});
+
+// Löst einen Push an alle Abonnenten aus — geschützt durch ein geteiltes Secret
+// (nicht öffentlich aufrufbar), gedacht für den Aufruf aus deploy.sh nach einem
+// echten Content-Update (s. CLAUDE.md § Push-Benachrichtigungen).
+app.post('/api/push/notify', async (req, res) => {
+  if (!VAPID_PUBLIC_KEY) return res.status(503).json({ error: 'push_not_configured' });
+  const { secret, title, body, url } = req.body || {};
+  if (!PUSH_NOTIFY_SECRET || secret !== PUSH_NOTIFY_SECRET) return res.status(403).json({ error: 'forbidden' });
+  if (!title || !body) return res.status(400).json({ error: 'title_and_body_required' });
+
+  const subs = loadSubs();
+  const payload = JSON.stringify({ title, body, url: url || SITE_URL });
+  let sent = 0;
+  let removed = 0;
+  const survivors = [];
+  for (const sub of subs) {
+    try {
+      await webpush.sendNotification(sub, payload);
+      survivors.push(sub);
+      sent++;
+    } catch (err) {
+      if (err.statusCode === 404 || err.statusCode === 410) {
+        removed++; // Subscription ist abgelaufen/widerrufen — entfernen.
+      } else {
+        survivors.push(sub); // anderer Fehler (z.B. kurzzeitig offline) — behalten, später erneut versuchen.
+        console.error('push_send_failed', err.statusCode, err.message);
+      }
+    }
+  }
+  saveSubs(survivors);
+  res.json({ status: 'sent', sent, removed, remaining: survivors.length });
 });
 
 app.listen(PORT, () => console.log(`APF Subscription-Bridge läuft auf Port ${PORT} (Preis: ${PRICE_CENTS / 100} €/Monat)`));

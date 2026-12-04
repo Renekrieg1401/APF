@@ -485,6 +485,82 @@ function showUpdateBanner() {
   cont.appendChild(el);
 }
 
+/* ── PUSH-BENACHRICHTIGUNGEN ── */
+const PUSH_API_BASE = '/apf-api';
+
+function urlBase64ToUint8Array(base64String) {
+  const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const raw = atob(base64);
+  const out = new Uint8Array(raw.length);
+  for (let i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
+
+function setPushStatus(text) {
+  const el = document.getElementById('push-status');
+  if (el) el.textContent = text;
+}
+
+async function refreshPushButton() {
+  const btn = document.getElementById('push-toggle-btn');
+  if (!btn) return;
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+    btn.textContent = '🔔 Benachrichtigungen (Browser nicht unterstützt)';
+    btn.disabled = true;
+    return;
+  }
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    btn.textContent = sub ? '🔕 Benachrichtigungen deaktivieren' : '🔔 Benachrichtigungen aktivieren';
+  } catch (_) {}
+}
+
+async function togglePushSubscription() {
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+    setPushStatus('Push-Benachrichtigungen werden von diesem Browser nicht unterstützt.');
+    return;
+  }
+  setPushStatus('Einen Moment …');
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const existing = await reg.pushManager.getSubscription();
+
+    if (existing) {
+      await existing.unsubscribe();
+      await fetch(`${PUSH_API_BASE}/push/unsubscribe`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ endpoint: existing.endpoint }),
+      }).catch(() => {});
+      setPushStatus('Benachrichtigungen deaktiviert.');
+      return refreshPushButton();
+    }
+
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') {
+      setPushStatus('Berechtigung nicht erteilt — Benachrichtigungen bleiben aus.');
+      return;
+    }
+    const keyRes = await fetch(`${PUSH_API_BASE}/push/vapid-public-key`);
+    if (!keyRes.ok) throw new Error('vapid_key_unavailable');
+    const { publicKey } = await keyRes.json();
+    const sub = await reg.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: urlBase64ToUint8Array(publicKey),
+    });
+    const saveRes = await fetch(`${PUSH_API_BASE}/push/subscribe`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(sub),
+    });
+    if (!saveRes.ok) throw new Error('subscribe_save_failed');
+    setPushStatus('Benachrichtigungen aktiviert.');
+  } catch (err) {
+    setPushStatus('Benachrichtigungen aktuell nicht verfügbar (' + (err && err.message ? err.message : 'Fehler') + ').');
+  }
+  refreshPushButton();
+}
+
 function hardReload() {
   // Löscht SW-Cache + erzwingt Neu-Download
   if ('serviceWorker' in navigator) {
@@ -497,18 +573,6 @@ function hardReload() {
   } else {
     location.reload(true);
   }
-}
-
-/* ── SERVICE WORKER — nur für PWA-Installierbarkeit + Font-Cache ──
-   HTML-Dokument wird NICHT gecacht (kein navigate-Handler)
-   → Update-Erkennung via fetch-Vergleich oben, nicht via SW
-────────────────────────────────────────────────────────────────── */
-// Service Worker deaktiviert — verhindert WebSocket-Blockierung in Safari
-// Bestehende SW-Registrierungen aufräumen
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.getRegistrations().then(regs => {
-    regs.forEach(r => r.unregister());
-  }).catch(() => {});
 }
 
 // Update-Check 3 Sekunden nach Seitenaufruf (nicht beim ersten Render blockieren)
@@ -557,6 +621,8 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
     <div class="sidebar-list" id="sidebar-list">
       APF·Monitor ist eine redaktionell kuratierte Fachübersicht für die ambulante Pflege. Ausgewählte Primärquellen werden täglich automatisiert geprüft. Bei einer echten inhaltlichen Änderung wird der betroffene Beitrag automatisiert aktualisiert — ausschließlich anhand der geprüften Primärquelle, ohne eigene Bewertung, Meinung oder Spekulation, immer mit Quellenangabe und nachvollziehbar in der Versionshistorie. Alle Angaben entstanden auf Basis öffentlich zugänglicher Primärquellen (DNQP, RKI, AWMF, MD-Bund u. a.), siehe Quellenangabe je Beitrag.
+      <button id="push-toggle-btn" onclick="togglePushSubscription()" style="margin-top:1rem;width:100%;font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;background:transparent;border:1px solid #333;color:#aaa;cursor:pointer;padding:.55rem .6rem;min-height:40px;-webkit-tap-highlight-color:transparent;">🔔 Benachrichtigungen aktivieren</button>
+      <div id="push-status" style="margin-top:.4rem;font-size:.56rem;color:#555;"></div>
     </div>
     <div class="sidebar-footer">
       APF·Monitor
@@ -995,7 +1061,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if('serviceWorker' in navigator){
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.register('sw.js').then(() => refreshPushButton()).catch(() => {});
     });
   }
 });

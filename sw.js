@@ -27,3 +27,29 @@ self.addEventListener('fetch', (e) => {
       .catch(() => caches.match(e.request).then((cached) => cached || caches.match('./index.html')))
   );
 });
+
+self.addEventListener('push', (e) => {
+  let data = { title: 'APF·Monitor', body: 'Es gibt eine Aktualisierung.', url: './index.html' };
+  try { if (e.data) data = { ...data, ...e.data.json() }; } catch (_) {}
+  e.waitUntil(
+    self.registration.showNotification(data.title, {
+      body: data.body,
+      icon: './icon-192.png',
+      badge: './icon-192.png',
+      data: { url: data.url },
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const url = e.notification.data && e.notification.data.url ? e.notification.data.url : './index.html';
+  e.waitUntil(
+    self.clients.matchAll({ type: 'window' }).then((clients) => {
+      for (const c of clients) {
+        if ('focus' in c) return c.focus();
+      }
+      return self.clients.openWindow(url);
+    })
+  );
+});
