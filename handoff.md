@@ -78,15 +78,44 @@
      (NICHT `CLAUDE.md`/`handoff.md`/`server/` öffentlich servieren).
   3. Live per Playwright gegen `https://212.132.117.130/apf-monitor/`
      gegenprüfen.
-- **Offene Entscheidungen an René:**
-  - Was genau rechtfertigt das 3,75-€-Abo bei statischem, eingefrorenem
-    Content? (Spannung aus der letzten Session weiterhin ungelöst.)
-  - Store-Wrapping: iOS, Android oder beide zuerst? PWABuilder-Route
-    vorbereitet (s. `CLAUDE.md`), aber Apple-Developer- (99 $/Jahr) bzw.
-    Google-Play-Account (25 $ einmalig) sind reale externe Kosten — bewusst
-    nicht eigenmächtig angelegt.
+- **René-Entscheidung eingeholt + umgesetzt (2026-12-04, später am selben Tag):**
+  Commit+Push+Deploy durchgeführt (live verifiziert, Playwright gegen die
+  echte HTTPS-URL). Pro/Free-Wertversprechen festgelegt: Pro = sofortiger
+  Zugriff auf noch nicht verkündete Gesetzesänderungen, Free = sichtbar erst
+  nach Verkündung. **Umgesetzt:** `enacted:false`-Flag auf beide PNOG-
+  Beiträge, `isProUser()`-Client-Gate (liest `localStorage.apf_pro_
+  subscription_id`), Free sieht nur Titel + Hinweis, Pro den Vollbeitrag.
+  Lokal + live Playwright-verifiziert (Free: Body ausgeblendet; Pro-Simulation:
+  Body sichtbar). Noch nicht ans `server/`-Backend angebunden (kein echter
+  Stripe-Checkout-Flow, der `apf_pro_subscription_id` tatsächlich setzt).
+- **NEUER BLOCKER (Live-Fund):** Service-Worker-Registrierung schlägt live
+  mit einem Konsolenfehler fehl ("SSL certificate error occurred when
+  fetching the script") — der selbstsignierte Zertifikat/IP-Aufbau reicht
+  nicht für einen vollwertigen "secure context". Betrifft nicht nur Offline-
+  Fähigkeit, sondern blockiert beide Store-Pläne: Android-TWA braucht eine
+  echte Digital-Asset-Links-Verifikation (`.well-known/assetlinks.json`)
+  über eine vertrauenswürdige HTTPS-Domain, iOS-Wrapping über PWABuilder
+  ebenso. **Ohne echte Domain + Let's-Encrypt-Zertifikat ist "beide Stores
+  gleichzeitig" technisch nicht sauber umsetzbar.**
+  - 3 Domain-Kandidaten per DENIC-Whois geprüft, alle frei:
+    `apf-monitor.de`, `apfmonitor.de`, `pflege-fachjournal.de`.
+  - Kauf/Registrierung ist eine reale externe Kostenentscheidung (ca. 10-15 €/
+    Jahr) — bewusst nicht eigenmächtig vorgenommen, René-Freigabe nötig.
+  - PWABuilder-CLI (`@pwabuilder/cli`) steht bereit, kann erst sinnvoll
+    laufen, sobald eine echte Domain+Zertifikat existiert.
+- **Weiterhin offen:**
+  - Domain-Entscheidung (welche der 3, oder andere) + Freigabe zum Kauf.
+  - Echter Stripe-Account + Deployment des `server/`-Scaffolds, damit
+    `apf_pro_subscription_id` real gesetzt wird.
   - Zeitungsstil-Redesign: 2 Mockups zur Auswahl vorgelegt (Artifact), René-
     Entscheidung noch ausstehend.
+  - Archiv-Feature (Pro: vergangene Ausgaben einsehbar) — Konzept noch nicht
+    gebaut, braucht eine Snapshot-Logik bei jedem Content-Update.
+  - "Tägliche" Update-Kadenz: kein automatisierter Mechanismus gebaut (Root-
+    Direktive "kein Anthropic/keine automatisierte Recherche" bleibt in
+    Kraft) — ein nicht-KI-basierter Hash-Diff-Crawler analog zum Pflege-
+    Faktencheck-Muster (`Projekte/yna-digital`) wäre der nächste technische
+    Schritt, sobald René das priorisiert.
 
 ## Separat besprochen, noch nicht begonnen
 René hat im Anschluss gefragt, wie die PWA ohne 30%-Store-Provision
