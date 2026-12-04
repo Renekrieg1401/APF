@@ -540,7 +540,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <rect y="0" width="18" height="2" rx="1"/><rect y="6" width="14" height="2" rx="1"/><rect y="12" width="10" height="2" rx="1"/>
     </svg>
   </button>
-  <div id="status-bar">TÄGLICHER QUELLEN-CHECK (HASH-VERGLEICH) · KEINE KI-GENERIERUNG</div>
+  <div id="status-bar">TÄGLICHER QUELLEN-CHECK · AUTOMATISIERTE FAKTEN-AKTUALISIERUNG MIT QUELLENBELEG</div>
 </div>
 
 <!-- OVERLAY -->
@@ -556,7 +556,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="sidebar-title">Über APF·Monitor</div>
     </div>
     <div class="sidebar-list" id="sidebar-list">
-      APF·Monitor ist eine redaktionell kuratierte Fachübersicht für die ambulante Pflege. Ausgewählte Primärquellen (aktuell: PNOG-Gesetzgebungsverfahren) werden täglich automatisiert per Hash-Vergleich auf Änderungen geprüft — das meldet nur "hier hat sich etwas geändert", es generiert oder verändert keinen Beitragstext. Jede Aktualisierung bleibt redaktionell von Hand geschrieben: keine KI-generierten Inhalte, keine externe API-Anbindung. Alle Angaben entstanden auf Basis öffentlich zugänglicher Primärquellen (DNQP, RKI, AWMF, MD-Bund u. a.), siehe Quellenangabe je Beitrag.
+      APF·Monitor ist eine redaktionell kuratierte Fachübersicht für die ambulante Pflege. Ausgewählte Primärquellen werden täglich automatisiert geprüft. Bei einer echten inhaltlichen Änderung wird der betroffene Beitrag automatisiert aktualisiert — ausschließlich anhand der geprüften Primärquelle, ohne eigene Bewertung, Meinung oder Spekulation, immer mit Quellenangabe und nachvollziehbar in der Versionshistorie. Alle Angaben entstanden auf Basis öffentlich zugänglicher Primärquellen (DNQP, RKI, AWMF, MD-Bund u. a.), siehe Quellenangabe je Beitrag.
     </div>
     <div class="sidebar-footer">
       APF·Monitor
@@ -750,7 +750,7 @@ function renderJournal(data) {
   // Hinweis: ehrliche Kennzeichnung statt impliziter Live-Recherche
   const notice = document.createElement('div');
   notice.className = 'static-notice';
-  notice.textContent = `Redaktionell kuratierte Ausgabe · Stand: ${data.stand} · Primärquellen werden täglich auf Änderungen geprüft (Hash-Vergleich), Inhalte bleiben von Hand geschrieben — keine KI-Generierung`;
+  notice.textContent = `Redaktionell kuratierte Ausgabe · Stand: ${data.stand} · Primärquellen werden täglich automatisiert geprüft, Änderungen werden faktenbasiert mit Quellenbeleg übernommen — keine freie KI-Interpretation oder Meinung`;
   cont.appendChild(notice);
 
   // Header
@@ -931,7 +931,7 @@ Zur Teilnahme an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtun
 <p style="color:#aaa;margin-bottom:1rem;font-size:.62rem;">APF·Monitor verarbeitet personenbezogene Daten auf Basis von Art. 6 DSGVO ausschließlich im erforderlichen Umfang. Der Dienst ist technisch so konzipiert, dass keine Daten auf externen Servern des Anbieters gespeichert werden.</p>
 
 <p style="color:#ccc;font-size:.64rem;margin-bottom:.5rem;font-weight:700;">3. Keine Server-seitige Datenerhebung</p>
-<p style="color:#aaa;margin-bottom:1rem;font-size:.62rem;">Die im Browser ausgelieferte Seite ist eine statische HTML-Anwendung ohne Backend-Anbindung im Browser — Ihr Gerät kommuniziert zu keinem Zeitpunkt mit einem Server des Anbieters. Es werden keine Cookies, Tracking-Technologien oder Analyse-Dienste eingesetzt. Serverseitig läuft ausschließlich ein technischer Dienst, der öffentliche Gesetzgebungsseiten (z.&nbsp;B. des Bundesgesundheitsministeriums) auf Änderungen prüft (reiner Textvergleich, keine KI) — dieser Dienst verarbeitet keine personenbezogenen Daten von Besucherinnen und Besuchern dieser Seite. Etwaige Zugriffsprotokolle entstehen ausschließlich beim Hosting-Anbieter nach dessen eigenen Datenschutzbestimmungen.</p>
+<p style="color:#aaa;margin-bottom:1rem;font-size:.62rem;">Die im Browser ausgelieferte Seite ist eine statische HTML-Anwendung ohne Backend-Anbindung im Browser — Ihr Gerät kommuniziert zu keinem Zeitpunkt mit einem Server des Anbieters. Es werden keine Cookies, Tracking-Technologien oder Analyse-Dienste eingesetzt. Serverseitig läuft ein technischer Dienst, der öffentliche Gesetzgebungsseiten (z.&nbsp;B. des Bundesgesundheitsministeriums) auf Änderungen prüft und bei einer echten Änderung den betroffenen Beitrag automatisiert, ausschließlich faktenbasiert anhand der Primärquelle aktualisiert — dieser Dienst verarbeitet keine personenbezogenen Daten von Besucherinnen und Besuchern dieser Seite. Etwaige Zugriffsprotokolle entstehen ausschließlich beim Hosting-Anbieter nach dessen eigenen Datenschutzbestimmungen.</p>
 
 <p style="color:#ccc;font-size:.64rem;margin-bottom:.5rem;font-weight:700;">4. Rechte der betroffenen Personen (Art. 15–22 DSGVO)</p>
 <ul style="color:#aaa;font-size:.62rem;padding-left:1.2rem;margin-bottom:1rem;line-height:2;">
