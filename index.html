@@ -144,6 +144,27 @@ button, a, [role="button"] {
   -webkit-tap-highlight-color:transparent;
 }
 .ham-btn:hover,.ham-btn:active{background:#333;color:#fff}
+/* Schriftgröße (Einstellungen) — 1:1-Mechanik nach pflege-faktencheck.de übernommen */
+.settings-wrap{position:relative;flex-shrink:0}
+.settings-btn{display:flex;align-items:center;justify-content:center;background:#1e1e1a;border:1px solid #333;color:#888;cursor:pointer;padding:.45rem .6rem;min-width:38px;min-height:38px;border-radius:2px;transition:background .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.settings-btn:hover,.settings-btn[aria-expanded="true"]{background:#333;color:#fff}
+.settings-panel{position:absolute;top:calc(100% + 8px);right:0;z-index:150;min-width:190px;background:var(--card-bg);border:1px solid var(--rule);box-shadow:0 8px 24px rgba(0,0,0,.4);padding:.8rem}
+.settings-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.settings-label{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.font-ctrl{display:flex;gap:2px;background:var(--paper);border:1px solid var(--rule);border-radius:99px;padding:2px}
+.font-ctrl button{font-family:'Playfair Display',serif;font-weight:700;font-size:.75rem;color:var(--muted);background:transparent;border:0;border-radius:99px;min-width:32px;min-height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.font-ctrl button:hover{background:var(--tag-bg);color:var(--ink)}
+.font-ctrl button:active{transform:scale(.92)}
+
+/* Toggle-Switch (Push-Benachrichtigungen) */
+.switch{position:relative;display:inline-block;width:42px;height:24px;flex-shrink:0}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.switch-track{position:absolute;inset:0;background:#333;border:1px solid #444;border-radius:99px;transition:background .18s}
+.switch-track::before{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;background:#888;border-radius:50%;transition:transform .18s,background .18s}
+.switch input:checked + .switch-track{background:var(--accent)}
+.switch input:checked + .switch-track::before{transform:translateX(18px);background:#fff}
+.switch input:focus-visible + .switch-track{outline:2px solid var(--accent);outline-offset:2px}
+.switch input:disabled + .switch-track{opacity:.4;cursor:not-allowed}
 .btn{
   font-family:'JetBrains Mono',monospace;
   font-size:clamp(.62rem,.95vw,.7rem);
@@ -317,6 +338,17 @@ button, a, [role="button"] {
   gap:.55rem;pointer-events:none;
   max-width:min(320px,calc(100vw - 2rem));
 }
+#scroll-top-btn{
+  position:fixed;left:1rem;
+  bottom:calc(1rem + env(safe-area-inset-bottom,0px));
+  z-index:9998;width:42px;height:42px;border-radius:50%;
+  background:var(--ink);color:var(--paper);border:1px solid #333;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,0,0,.4);
+  opacity:0;pointer-events:none;transition:opacity .2s;
+  -webkit-tap-highlight-color:transparent;
+}
+#scroll-top-btn.visible{opacity:1;pointer-events:all}
 .notif{
   background:var(--ink);color:var(--paper);
   padding:.8rem 1rem;
@@ -502,43 +534,50 @@ function setPushStatus(text) {
   if (el) el.textContent = text;
 }
 
-async function refreshPushButton() {
-  const btn = document.getElementById('push-toggle-btn');
-  if (!btn) return;
+async function refreshPushToggle() {
+  const input = document.getElementById('push-toggle-input');
+  if (!input) return;
   if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
-    btn.textContent = '🔔 Benachrichtigungen (Browser nicht unterstützt)';
-    btn.disabled = true;
+    input.disabled = true;
+    setPushStatus('Von diesem Browser nicht unterstützt.');
     return;
   }
   try {
     const reg = await navigator.serviceWorker.ready;
     const sub = await reg.pushManager.getSubscription();
-    btn.textContent = sub ? '🔕 Benachrichtigungen deaktivieren' : '🔔 Benachrichtigungen aktivieren';
+    input.checked = Boolean(sub);
   } catch (_) {}
 }
 
-async function togglePushSubscription() {
+async function togglePushSubscription(input) {
   if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+    input.checked = false;
     setPushStatus('Push-Benachrichtigungen werden von diesem Browser nicht unterstützt.');
     return;
   }
+  const wantsOn = input.checked;
   setPushStatus('Einen Moment …');
   try {
     const reg = await navigator.serviceWorker.ready;
     const existing = await reg.pushManager.getSubscription();
 
-    if (existing) {
-      await existing.unsubscribe();
-      await fetch(`${PUSH_API_BASE}/push/unsubscribe`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ endpoint: existing.endpoint }),
-      }).catch(() => {});
+    if (!wantsOn) {
+      if (existing) {
+        await existing.unsubscribe();
+        await fetch(`${PUSH_API_BASE}/push/unsubscribe`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ endpoint: existing.endpoint }),
+        }).catch(() => {});
+      }
       setPushStatus('Benachrichtigungen deaktiviert.');
-      return refreshPushButton();
+      return;
     }
+
+    if (existing) { setPushStatus('Benachrichtigungen bereits aktiviert.'); return; }
 
     const perm = await Notification.requestPermission();
     if (perm !== 'granted') {
+      input.checked = false;
       setPushStatus('Berechtigung nicht erteilt — Benachrichtigungen bleiben aus.');
       return;
     }
@@ -556,9 +595,9 @@ async function togglePushSubscription() {
     if (!saveRes.ok) throw new Error('subscribe_save_failed');
     setPushStatus('Benachrichtigungen aktiviert.');
   } catch (err) {
+    input.checked = false;
     setPushStatus('Benachrichtigungen aktuell nicht verfügbar (' + (err && err.message ? err.message : 'Fehler') + ').');
   }
-  refreshPushButton();
 }
 
 function hardReload() {
@@ -584,6 +623,9 @@ document.addEventListener('DOMContentLoaded', () => {
 <body>
 
 <div id="notif-container"></div>
+<button id="scroll-top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Nach oben scrollen">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
 
 <!-- MASTHEAD -->
 <header class="masthead">
@@ -605,6 +647,21 @@ document.addEventListener('DOMContentLoaded', () => {
     </svg>
   </button>
   <div id="status-bar">TÄGLICHER QUELLEN-CHECK · AUTOMATISIERTE FAKTEN-AKTUALISIERUNG MIT QUELLENBELEG</div>
+  <div class="settings-wrap">
+    <button type="button" class="settings-btn" id="settings-btn" onclick="toggleSettings()" aria-expanded="false" aria-haspopup="true" aria-label="Schriftgröße einstellen">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
+    <div class="settings-panel" id="settings-panel" hidden>
+      <div class="settings-row">
+        <span class="settings-label">Schriftgröße</span>
+        <div class="font-ctrl" role="group" aria-label="Schriftgröße">
+          <button type="button" onclick="setTextSize(-1)" aria-label="Schrift verkleinern">A−</button>
+          <button type="button" onclick="setTextSize(0)" aria-label="Schriftgröße zurücksetzen">A</button>
+          <button type="button" onclick="setTextSize(1)" aria-label="Schrift vergrößern">A+</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- OVERLAY -->
@@ -621,7 +678,13 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
     <div class="sidebar-list" id="sidebar-list">
       APF·Monitor ist eine redaktionell kuratierte Fachübersicht für die ambulante Pflege. Ausgewählte Primärquellen werden täglich automatisiert geprüft. Bei einer echten inhaltlichen Änderung wird der betroffene Beitrag automatisiert aktualisiert — ausschließlich anhand der geprüften Primärquelle, ohne eigene Bewertung, Meinung oder Spekulation, immer mit Quellenangabe und nachvollziehbar in der Versionshistorie. Alle Angaben entstanden auf Basis öffentlich zugänglicher Primärquellen (DNQP, RKI, AWMF, MD-Bund u. a.), siehe Quellenangabe je Beitrag.
-      <button id="push-toggle-btn" onclick="togglePushSubscription()" style="margin-top:1rem;width:100%;font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;background:transparent;border:1px solid #333;color:#aaa;cursor:pointer;padding:.55rem .6rem;min-height:40px;-webkit-tap-highlight-color:transparent;">🔔 Benachrichtigungen aktivieren</button>
+      <div style="margin-top:1rem;padding-top:.75rem;border-top:1px solid #1e1e1a;display:flex;align-items:center;justify-content:space-between;gap:.6rem">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.05em;text-transform:uppercase;color:#aaa;">🔔 Push-Benachrichtigungen</span>
+        <label class="switch" aria-label="Push-Benachrichtigungen">
+          <input type="checkbox" id="push-toggle-input" onchange="togglePushSubscription(this)">
+          <span class="switch-track"></span>
+        </label>
+      </div>
       <div id="push-status" style="margin-top:.4rem;font-size:.56rem;color:#555;"></div>
     </div>
     <div class="sidebar-footer">
@@ -684,7 +747,7 @@ function buildStaticEdition() {
     featured_practice:`Noch keine Vertrags- oder Abrechnungsänderungen auf Basis des PNOG vornehmen — der Entwurf ist noch nicht verkündet. Verfahrensstand monatlich auf bundesgesundheitsministerium.de (Suchbegriff „Pflegeneuordnungsgesetz") gegenprüfen, da sich Inkrafttretens-Zeitpunkte noch verschieben können.`,
     featured_source:`BMG: Pflegeneuordnungsgesetz (PNOG), Verfahrensstand, Stand 20.11.2026 (bundesgesundheitsministerium.de, primär); PNOG-Referentenentwurf, BMG, 05.06.2026 (primär)`,
     stand:'Dezember 2026', stat_studies:15, stat_findings:19, stat_sources:10,
-    stat_category:`PNOG-Gesetzgebungsverfahren laufend · QPR ambulant neu ab 01.07.2026 · Pflegemindestlohn +2,6%`,
+    stat_category:`PNOG-Entwurf: neue Budgets lösen Verhinderungspflege/Kurzzeitpflege ab (noch kein Recht) · QPR ambulant neu ab 01.07.2026 · Pflegemindestlohn in 2 Stufen bis 2027`,
     categories:{
       recht:[
         {title:`[Juni 2026] QPR Teil 1a + 1b: Stichtag 01. Juli 2026 — Prüfsystematik komplett neu`,
@@ -904,6 +967,36 @@ function esc(s){
   return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
+/* ── SCHRIFTGRÖSSE (1:1-Mechanik aus pflege-faktencheck.de übernommen) ── */
+const textScales = [1, 1.15, 1.3];
+let textScaleIdx = 0;
+function setTextSize(direction){
+  if (direction === 0) textScaleIdx = 0;
+  else textScaleIdx = Math.max(0, Math.min(textScales.length - 1, textScaleIdx + direction));
+  document.querySelector('.page-wrap').style.zoom = textScales[textScaleIdx];
+}
+function toggleSettings(force){
+  const btn = document.getElementById('settings-btn');
+  const panel = document.getElementById('settings-panel');
+  if (!btn || !panel) return;
+  const show = (typeof force === 'boolean') ? force : panel.hidden;
+  panel.hidden = !show;
+  btn.setAttribute('aria-expanded', show ? 'true' : 'false');
+}
+document.addEventListener('click', (e) => {
+  const wrap = document.querySelector('.settings-wrap');
+  if (wrap && !wrap.contains(e.target)) toggleSettings(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') toggleSettings(false);
+});
+
+/* ── SCROLL-TO-TOP ── */
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scroll-top-btn');
+  if (btn) btn.classList.toggle('visible', window.scrollY > 500);
+}, { passive: true });
+
 /* ═══════════════════════════════════════════
    INIT
 ═══════════════════════════════════════════ */
@@ -1061,7 +1154,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if('serviceWorker' in navigator){
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').then(() => refreshPushButton()).catch(() => {});
+      navigator.serviceWorker.register('sw.js').then(() => refreshPushToggle()).catch(() => {});
     });
   }
 });
