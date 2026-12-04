@@ -150,6 +150,35 @@
   und kein geltendes Recht ist.
 - Live + lokal Playwright-verifiziert. Commit `6ca4de8`, deployed.
 
+## Nachtrag 2026-12-04 (4) — Echter Primärquellen-Crawler gebaut + deployed (René-Fund: Badge widersprach dem "täglich"-Versprechen)
+- René-Fund: "STATISCHE AUSGABE"/"keine automatisierte Recherche" stand
+  weiterhin da, obwohl das Pro-Modell "täglich aktualisiert" verspricht —
+  echter Widerspruch, kein Missverständnis. Rückfrage ergab: René will den
+  ECHTEN Crawler (nicht nur Text ändern).
+- **`server/crawler.js`:** reines Hash-Diffing (cheerio + sha256, KEINE KI/
+  Anthropic), prüft aktuell 1 Quelle (BMG-PNOG-Verfahrensseite), schreibt bei
+  Änderung einen Eintrag in `pending-changes.json` zur manuellen Prüfung —
+  generiert/schreibt NIE selbst Beitragstext. Vorbild:
+  `yna-digital/server/scrapers/sgbxiHtml.js`, hier bewusst ohne SQLite/Mailer
+  (nur 1 Quelle). End-to-end verifiziert: echter Baseline-Lauf + simulierter
+  Änderungsfall (Alarm korrekt ausgelöst), danach sauberer Reset.
+- **Deployed:** `npm install` (inkl. `cheerio`) in `/opt/apf-monitor-repo/
+  server/`, systemd `apf-crawler.service`+`.timer` (täglich 04:30 UTC,
+  `RandomizedDelaySec=300`), live getestet via `systemctl start` — Exit 0,
+  Journal bestätigt korrekten Lauf.
+- **Badge/Texte korrigiert:** "STATISCHE AUSGABE" → "TÄGLICH GEPRÜFT",
+  Status-Bar/Sidebar/Datenschutz § 3 entsprechend präzisiert — "keine
+  KI-Generierung" bleibt als Kernaussage erhalten (nur Primärquellen-Check
+  ist jetzt automatisiert, Beitragstext weiterhin von Hand geschrieben).
+- **Offen:** Crawler deckt bisher nur 1 Quelle ab (PNOG) — weitere Quellen
+  (QPR/MD-Bund, BEEP-Gesetz, Pflegemindestlohn) könnten ergänzt werden,
+  sobald eine stabile, für Hash-Diffing geeignete URL je Quelle verifiziert
+  ist. Kein E-Mail-/Benachrichtigungsversand bei erkannter Änderung (bewusst
+  nicht gebaut — kein SMTP vorhanden, Review erfolgt bisher nur durch
+  manuelles Nachsehen in `pending-changes.json` auf dem Server). Kein
+  Admin-UI für die Freigabe (anders als beim yna-digital-Vorbild).
+- Commits `c512672` (Crawler), `b92e8a5` (Text-Korrektur) — beide deployed.
+
 ## Separat besprochen, noch nicht begonnen
 René hat im Anschluss gefragt, wie die PWA ohne 30%-Store-Provision
 monetarisiert werden kann, und danach direkt beauftragt, die PWA für

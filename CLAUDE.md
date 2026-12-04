@@ -66,6 +66,16 @@ Archiv-Logik wurde entfernt, s. `handoff.md`.
   careinsight, nicht ungefragt übernommen), 14-Tage-Widerruf. Nicht deployt,
   kein echter Stripe-Key. Offen: was genau hinter dem Abo steckt (Content ist
   statisch/eingefroren) — René-Entscheidung, nicht von Claude erfunden.
+- **`server/crawler.js` (NEU, läuft bereits live):** reines Hash-Diffing
+  (cheerio+sha256) gegen die BMG-PNOG-Verfahrensseite — KEINE KI/Anthropic,
+  erzeugt NIE selbst Beitragstext, meldet nur "Primärquelle hat sich
+  geändert" in `pending-changes.json` zur manuellen Prüfung. Läuft täglich
+  04:30 UTC via systemd-Timer `apf-crawler.timer` auf dem vServer. Das
+  bisherige "Kein Anthropic"-Verbot gilt dadurch unverändert fort — Hash-
+  Vergleich ist keine Recherche/Generierung, nur Änderungserkennung.
+  Badge/Texte entsprechend von "STATISCHE AUSGABE" auf "TÄGLICH GEPRÜFT"
+  korrigiert (vorher sachlich falsch geworden, nachdem das Pro-Abo-Modell
+  "tägliche Updates" verspricht).
 - **Native Store-Wrapping vorbereitet, noch nicht ausgeführt:** empfohlener Weg
   PWABuilder (pwabuilder.com) — Android via Trusted Web Activity (TWA, direkt
   Play-Store-fähig, braucht `.well-known/assetlinks.json` auf der Domain),
