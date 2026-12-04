@@ -104,7 +104,11 @@
   - PWABuilder-CLI (`@pwabuilder/cli`) steht bereit, kann erst sinnvoll
     laufen, sobald eine echte Domain+Zertifikat existiert.
 - **Weiterhin offen:**
-  - Domain-Entscheidung (welche der 3, oder andere) + Freigabe zum Kauf.
+  - **René-Entscheidung (2026-12-04):** Vorerst KEINE Domain kaufen — Store-
+    Wrapping (iOS+Android) und echtes PWA-Offline bleiben bei IP+selbst-
+    signiertem Zertifikat bewusst zurückgestellt. PWABuilder-Recherche/CLI-
+    Verfügbarkeit bleibt als vorbereitetes Wissen hier dokumentiert, nicht
+    weiterverfolgt bis René das Thema erneut aufgreift.
   - Echter Stripe-Account + Deployment des `server/`-Scaffolds, damit
     `apf_pro_subscription_id` real gesetzt wird.
   - Zeitungsstil-Redesign: 2 Mockups zur Auswahl vorgelegt (Artifact), René-
