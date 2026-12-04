@@ -9,6 +9,15 @@ Fachjournal") — eine redaktionell kuratierte Fachübersicht für die ambulante
 Pflege. **Kein IRIS-Digital-/AERIS-Produkt**, bewusst außerhalb der
 Produkthierarchie — Renés privates Projekt.
 
+**Agenten-Zugriff (René-Direktive 2026-12-04):** "Außerhalb der
+Produkthierarchie" betrifft nur die Eigentums-/Markenzuordnung, NICHT den
+Zugriff der Fachagenten (Root-CLAUDE.md § Agenten-Organigramm) — der volle
+Agenten-Katalog (`legal-compliance`, `testing-qa`, `accessibility-a11y`,
+`frontend-ui`, `backend-server`, `devops-infra`, `quality-management` u. a.)
+ist für dieses Silo ausdrücklich freigegeben, genau wie für jedes andere
+Silo. Das Komplexitäts-Gate (Score 1-10, Agent nur nach expliziter
+Einzelfall-Freigabe) gilt unverändert fort.
+
 ## Architektur (Stand 2026-11-18, nach Umbau)
 - Ein einziges `index.html`, kein Backend, keine externe API-Anbindung.
 - Zeigt eine feste, redaktionell kuratierte Ausgabe (`buildStaticEdition()`),
