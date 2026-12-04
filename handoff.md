@@ -179,6 +179,39 @@
   Admin-UI für die Freigabe (anders als beim yna-digital-Vorbild).
 - Commits `c512672` (Crawler), `b92e8a5` (Text-Korrektur) — beide deployed.
 
+## Nachtrag 2026-12-04 (5) — Echte tägliche Recherche-Routine (Cloud-Agent) + Teaser-Inhalte + Pull-Timer
+- René-Fund: Free-Teaser zeigte nur eine generische Sperr-Meldung statt echter
+  Verhandlungsinhalte (Beispiel: "Verhinderungspflege wird gedeckelt und
+  gestaffelt"). Behoben: neues `teaser`-Feld je `enacted:false`-Beitrag mit
+  substanziellem, einfach formuliertem Inhalt zu den laufenden Verhandlungen;
+  Pro bleibt für die vollständige Fachanalyse (Praxisimplikation+Quellen)
+  reserviert. Zusätzlich neuer, für alle sichtbarer dritter PNOG-Beitrag
+  "PNOG einfach erklärt" (Grundlagen-Erklärung, einfaches Leser-Niveau).
+- René-Direktive "Aktualisierungen tgl kannst du als geplante Aufgabe machen,
+  das du recherchierst und änderst" — **echte Cloud-Routine angelegt**
+  (`RemoteTrigger`, nicht nur der Hash-Diff-Crawler): `trig_
+  01XjhvcH1rNhCiGQ3bokXMRB` ("APF-Monitor PNOG Tagescheck"), täglich 07:00 UTC
+  (08:00 Berlin), Environment "Default", Modell claude-sonnet-5-5, Repo
+  `Renekrieg1401/APF`. Auftrag streng begrenzt: NUR die `pnog`-Kategorie,
+  NUR bei echter primärquellen-belegter Änderung (neue Lesung/Durchgang/
+  Verkündung), KEINE Erfindung von Fakten, KEIN Server-/SSH-Zugriff (pusht
+  nur nach GitHub `main`). Verwaltung/Logs: https://claude.ai/code/routines/
+  trig_01XjhvcH1rNhCiGQ3bokXMRB.
+- **Architektur-Trennung (bewusst, Sicherheitsgrund):** Der Cloud-Agent
+  bekommt NIEMALS den SSH-Key des vServers — er pusht nur nach GitHub.
+  Live-Deployment übernimmt ein separater, rein serverseitiger systemd-Timer
+  `apf-deploy-pull.timer` (täglich 07:30 UTC, `RandomizedDelaySec=300`,
+  `ExecStart=/opt/apf-monitor-repo/deploy.sh`) — läuft nach dem Cloud-Check,
+  zieht etwaige neue Commits und synct sie ins Webroot. Beide Timer
+  (`apf-crawler.timer` 04:30 UTC, `apf-deploy-pull.timer` 07:30 UTC) manuell
+  getestet, funktionieren.
+- **Offen:** Erster echter Lauf der Cloud-Routine ist für 2026-12-05 ca.
+  07:06 UTC terminiert — noch nicht beobachtet. Falls Push von der Cloud-
+  Routine aus fehlschlägt (GitHub-App-Repo-Zugriff nicht freigegeben,
+  analog historischem Präzedenzfall `care-reform-navigator`): René müsste
+  dann unter github.com/settings/installations die "Claude"-App für das
+  Repo `Renekrieg1401/APF` freigeben.
+
 ## Separat besprochen, noch nicht begonnen
 René hat im Anschluss gefragt, wie die PWA ohne 30%-Store-Provision
 monetarisiert werden kann, und danach direkt beauftragt, die PWA für

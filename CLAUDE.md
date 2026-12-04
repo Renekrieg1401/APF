@@ -66,6 +66,19 @@ Archiv-Logik wurde entfernt, s. `handoff.md`.
   careinsight, nicht ungefragt übernommen), 14-Tage-Widerruf. Nicht deployt,
   kein echter Stripe-Key. Offen: was genau hinter dem Abo steckt (Content ist
   statisch/eingefroren) — René-Entscheidung, nicht von Claude erfunden.
+- **Echte tägliche Recherche-Routine (Cloud-Agent, NEU, René-Direktive 2026-12-04):**
+  Zusätzlich zum Hash-Diff-Crawler unten gibt es jetzt eine echte, geplante
+  Claude-Cloud-Routine (`trig_01XjhvcH1rNhCiGQ3bokXMRB`, "APF-Monitor PNOG
+  Tagescheck", täglich 07:00 UTC), die die BMG-PNOG-Seite recherchiert und
+  bei echter Änderung NUR den `pnog`-Kategorie-Beitrag in `index.html`
+  aktualisiert (streng begrenzter Auftrag, keine Erfindung, kein Server-
+  Zugriff — pusht nur nach GitHub). Das ist bewusst NICHT dasselbe wie das
+  verbotene "Anthropic-API im laufenden App-Code" aus der Ursprungsarchitektur
+  unten: Hier recherchiert/ändert Claude als Entwicklungs-Assistent über
+  eine geplante Aufgabe, es gibt keinen API-Key im Browser/Server-Code der
+  Webseite selbst und keine Kosten pro Website-Besucher. Separater
+  serverseitiger `apf-deploy-pull.timer` (07:30 UTC) holt die Änderungen
+  und deployed sie — der Cloud-Agent bekommt nie den SSH-Key des vServers.
 - **`server/crawler.js` (NEU, läuft bereits live):** reines Hash-Diffing
   (cheerio+sha256) gegen die BMG-PNOG-Verfahrensseite — KEINE KI/Anthropic,
   erzeugt NIE selbst Beitragstext, meldet nur "Primärquelle hat sich
