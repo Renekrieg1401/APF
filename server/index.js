@@ -7,7 +7,7 @@
 
 import express from 'express';
 import Stripe from 'stripe';
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
