@@ -41,3 +41,35 @@ Archiv-Logik wurde entfernt, s. `handoff.md`.
   das `stand`-Feld muss bei jeder inhaltlichen Aktualisierung mitgezogen werden.
 - Vor Live-Push: lokal per Playwright verifizieren (0 Konsolenfehler), dann
   auf den vServer deployen — kein GitHub-Pages-Auto-Deploy mehr relevant.
+
+## Nachtrag 2026-12-04 — PWA, PNOG-Kategorie, git-basiertes Deploy, Abo-Scaffold (Claude direkt, Score 6/10)
+- **PWA:** `manifest.json`, `sw.js` (Offline-App-Shell-Cache), `icon-192.png`/
+  `icon-512.png` (aus bestehendem Apple-Touch-Icon hochskaliert) neu angelegt.
+  `<link rel="manifest">` + SW-Registrierung in `index.html` ergänzt.
+- **Neue Kategorie „Pflegereform PNOG":** 2 Beiträge, Verfahrensstand gegen die
+  echte BMG-Gesetzesseite WebFetch-verifiziert (Stand 20.11.2026: Referenten-
+  entwurf → Kabinett → Bundestag 1. Lesung → Bundesrat 1. Durchgang, noch kein
+  geltendes Recht), Budgetzahlen aus `care-reform-navigator`-Primärquellen-
+  Recherche übernommen (§§36-39/45b SGB XI). Kategorien-/Quellenzähler 8→9
+  angepasst, `stand` auf „Dezember 2026".
+- **Impressum/Datenschutz final befüllt** (René-Direktive): Verantwortlicher
+  René Krieg, Hohenfelsstraße 34, 35232 Dautphetal; E-Mail
+  kontakt@pflege-faktencheck.de; keine Telefonnummer (Platzhalter entfernt,
+  nicht erforderlich für privates Infoangebot); nicht umsatzsteuerpflichtig;
+  unverifizierte „Berufsbezeichnung: Pflegefachkraft"-Behauptung + zugehörige
+  Kammer-Zeile entfernt (nie bestätigt, hätte eine falsche geschützte
+  Berufsangabe im Impressum bedeutet). „Stand Januar 2025" → „Dezember 2026".
+- **Deploy auf git umgestellt:** Server-seitig `git clone` statt `scp` (Repo
+  ist public, kein Deploy-Key nötig) — Details zum Ablauf s. `handoff.md`.
+- **Abo-Scaffold (`server/`):** analog `careinsight/server/`, Stripe-Checkout
+  für 3,75 €/Monat, KEINE Mindestlaufzeit (bewusst konservativerer Default als
+  careinsight, nicht ungefragt übernommen), 14-Tage-Widerruf. Nicht deployt,
+  kein echter Stripe-Key. Offen: was genau hinter dem Abo steckt (Content ist
+  statisch/eingefroren) — René-Entscheidung, nicht von Claude erfunden.
+- **Native Store-Wrapping vorbereitet, noch nicht ausgeführt:** empfohlener Weg
+  PWABuilder (pwabuilder.com) — Android via Trusted Web Activity (TWA, direkt
+  Play-Store-fähig, braucht `.well-known/assetlinks.json` auf der Domain),
+  iOS via generiertem Xcode-Projekt (Capacitor-basiert). Beides braucht reale
+  externe Kosten/Accounts (Apple Developer 99 $/Jahr, Google Play 25 $ einmalig)
+  — bewusst NICHT eigenmächtig angelegt (Autonomie-Policy: externe API-/Store-
+  Kosten eskalieren an René).

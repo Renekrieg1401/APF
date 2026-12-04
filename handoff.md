@@ -65,6 +65,29 @@
   Praxiseinsatz mit echten Lesern: fachliche Aktualität gegenprüfen, da die
   Inhalte nicht mehr automatisch aktualisiert werden.
 
+## Nachtrag 2026-12-04 — PWA + PNOG + Impressum final + git-Deploy vorbereitet, Abo/Store-Wrapping offen
+- **Fertig, lokal verifiziert (0 Konsolenfehler, Playwright):** PWA (`manifest.json`,
+  `sw.js`, Icons), neue Kategorie „Pflegereform PNOG" (2 Beiträge, BMG-Stand
+  20.11.2026 verifiziert), Impressum/Datenschutz vollständig befüllt (keine
+  Platzhalter mehr), `server/`-Abo-Scaffold (3,75 €/Monat, Stripe, nicht live).
+- **Noch NICHT ausgeführt (nächster Schritt):**
+  1. Commit + Push nach `Renekrieg1401/APF` (GitHub).
+  2. Auf dem vServer: `git clone https://github.com/Renekrieg1401/APF.git
+     /opt/apf-monitor-repo`, danach `index.html`, `manifest.json`, `sw.js`,
+     `icon-192.png`, `icon-512.png` nach `/var/www/apf-monitor/` kopieren
+     (NICHT `CLAUDE.md`/`handoff.md`/`server/` öffentlich servieren).
+  3. Live per Playwright gegen `https://212.132.117.130/apf-monitor/`
+     gegenprüfen.
+- **Offene Entscheidungen an René:**
+  - Was genau rechtfertigt das 3,75-€-Abo bei statischem, eingefrorenem
+    Content? (Spannung aus der letzten Session weiterhin ungelöst.)
+  - Store-Wrapping: iOS, Android oder beide zuerst? PWABuilder-Route
+    vorbereitet (s. `CLAUDE.md`), aber Apple-Developer- (99 $/Jahr) bzw.
+    Google-Play-Account (25 $ einmalig) sind reale externe Kosten — bewusst
+    nicht eigenmächtig angelegt.
+  - Zeitungsstil-Redesign: 2 Mockups zur Auswahl vorgelegt (Artifact), René-
+    Entscheidung noch ausstehend.
+
 ## Separat besprochen, noch nicht begonnen
 René hat im Anschluss gefragt, wie die PWA ohne 30%-Store-Provision
 monetarisiert werden kann, und danach direkt beauftragt, die PWA für
