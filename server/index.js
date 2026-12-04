@@ -10,6 +10,7 @@ import Stripe from 'stripe';
 import * as webpush from 'web-push';
 import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -43,7 +44,19 @@ function loadSubs() {
   try { return JSON.parse(fs.readFileSync(SUBS_FILE, 'utf8')); } catch (_) { return []; }
 }
 function saveSubs(subs) {
-  fs.writeFileSync(SUBS_FILE, JSON.stringify(subs, null, 2) + '\n');
+  // security-privacy-Fund: Subscriptions enthalten geräte-/personenbezogene Push-
+  // Endpoints — Datei analog .env auf 600 beschränken (mode greift nur beim
+  // erstmaligen Anlegen; bei bereits bestehender Datei zusätzlich explizit chmod).
+  fs.writeFileSync(SUBS_FILE, JSON.stringify(subs, null, 2) + '\n', { mode: 0o600 });
+  try { fs.chmodSync(SUBS_FILE, 0o600); } catch (_) {}
+}
+
+// Konstante Laufzeit unabhängig von Übereinstimmungslänge/-position (security-
+// privacy-Fund: naiver `!==`-Vergleich auf ein Secret ist ein Timing-Seitenkanal).
+function timingSafeEqualStrings(a, b) {
+  const bufA = crypto.createHash('sha256').update(a).digest();
+  const bufB = crypto.createHash('sha256').update(b).digest();
+  return crypto.timingSafeEqual(bufA, bufB);
 }
 
 const app = express();
@@ -171,7 +184,9 @@ app.post('/api/push/unsubscribe', (req, res) => {
 app.post('/api/push/notify', async (req, res) => {
   if (!VAPID_PUBLIC_KEY) return res.status(503).json({ error: 'push_not_configured' });
   const { secret, title, body, url } = req.body || {};
-  if (!PUSH_NOTIFY_SECRET || secret !== PUSH_NOTIFY_SECRET) return res.status(403).json({ error: 'forbidden' });
+  if (!PUSH_NOTIFY_SECRET || !timingSafeEqualStrings(String(secret || ''), PUSH_NOTIFY_SECRET)) {
+    return res.status(403).json({ error: 'forbidden' });
+  }
   if (!title || !body) return res.status(400).json({ error: 'title_and_body_required' });
 
   const subs = loadSubs();
