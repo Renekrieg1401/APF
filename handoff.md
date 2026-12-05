@@ -187,10 +187,14 @@
   angehoben — beim Toggle-Switch per unsichtbarem Tap-Padding um den
   unveränderten visuellen 42x24-Track. Alle 13 übrigen geprüften
   Kontrastkombinationen bereits PASS (teils 8-17:1 Puffer).
-- **Noch offen in der Agentenkette:** `quality-management`
-  (Prozess/Doku-Vollständigkeit dieser sehr langen Session),
-  `product-acceptance` (ganzheitliche Schlussabnahme nach den heutigen
-  strukturellen Änderungen).
+- **quality-management (echter Prozessverstoß gefunden, behoben):** Root-
+  `_MAINTENANCE-MANIFEST.md` hatte für die gesamte heutige Session (31+
+  Commits) keinen Eintrag — Wiederholungsmuster wie bei AERIS/Arcus/
+  EvidenzKompass. Nachgeholt (Root-Commit `0747acc`, lokales Repo ohne
+  Remote, kein Push nötig). Silo-Isolation, Vier-Augen-Kette und Demo-Gate-
+  Doku wurden als sauber bestätigt.
+- **Noch offen in der Agentenkette:** `product-acceptance` (ganzheitliche
+  Schlussabnahme nach den heutigen strukturellen Änderungen).
 
 ## Nachtrag 2026-12-04 (2) — Zeitungsstil-Redesign umgesetzt + Update-Banner-Bug behoben
 - René-Entscheidung aus dem Mockup-Vergleich: Variante A (mehrspaltiges
