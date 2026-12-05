@@ -262,6 +262,13 @@ button, a, [role="button"] {
   cursor:pointer;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;transition:background .15s}
 .update-btn:hover{background:rgba(255,255,255,.14);color:#fff}
 .update-btn:active{transform:scale(.97)}
+/* Rubriken-Schnellnavigation (Sidebar) */
+.sidebar-nav-label{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.07em;text-transform:uppercase;color:#666;margin:1rem 0 .4rem;display:block}
+.section-nav-item{display:flex;align-items:center;gap:.5rem;width:100%;min-height:40px;padding:.4rem .5rem;
+  font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.03em;color:#ccc;text-align:left;
+  background:transparent;border:0;border-radius:8px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.section-nav-item:hover{background:rgba(255,255,255,.08)}
+.section-nav-icon{flex-shrink:0;font-size:.85rem}
 
 /* ── MAIN CONTENT ── */
 .main-content{display:block;width:100%;overflow-x:hidden;background:var(--paper)}
@@ -693,6 +700,8 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
     <div class="sidebar-list" id="sidebar-list">
       APF·Monitor ist eine redaktionell kuratierte Fachübersicht für die ambulante Pflege. Ausgewählte Primärquellen werden täglich automatisiert geprüft. Bei einer echten inhaltlichen Änderung wird der betroffene Beitrag automatisiert aktualisiert — ausschließlich anhand der geprüften Primärquelle, ohne eigene Bewertung, Meinung oder Spekulation, immer mit Quellenangabe und nachvollziehbar in der Versionshistorie. Alle Angaben entstanden auf Basis öffentlich zugänglicher Primärquellen (DNQP, RKI, AWMF, MD-Bund u. a.), siehe Quellenangabe je Beitrag.
+      <span class="sidebar-nav-label">Rubriken — schnell springen</span>
+      <div id="sidebar-sections-nav"></div>
       <div style="margin-top:1rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between;gap:.6rem">
         <span style="font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.05em;text-transform:uppercase;color:#aaa;">🔔 Push-Benachrichtigungen</span>
         <label class="switch" aria-label="Push-Benachrichtigungen">
@@ -981,6 +990,7 @@ function renderJournal(data) {
     if(!fHtml) fHtml = `<div class="article-item"><div class="article-locked">Keine Daten verfügbar.</div></div>`;
     const section = document.createElement('div');
     section.className = 'news-section';
+    section.id = 'section-' + cat.id;
     section.innerHTML = `
       <div class="section-head">
         <span class="section-icon">${cat.icon}</span>
@@ -990,6 +1000,16 @@ function renderJournal(data) {
       <div class="article-grid">${fHtml}</div>`;
     cont.appendChild(section);
   });
+
+  // Rubriken-Schnellnavigation in der Sidebar — gleiche Reihenfolge wie gerendert.
+  const navEl = document.getElementById('sidebar-sections-nav');
+  if(navEl){
+    navEl.innerHTML = sortedCategories.map(cat =>
+      `<button type="button" class="section-nav-item" onclick="jumpToSection('section-${cat.id}')">
+        <span class="section-nav-icon">${cat.icon}</span><span>${esc(cat.name)}</span>
+      </button>`
+    ).join('');
+  }
 
   // Summary bar
   const bar = document.createElement('div');
@@ -1046,6 +1066,11 @@ window.addEventListener('scroll', () => {
 /* ═══════════════════════════════════════════
    INIT
 ═══════════════════════════════════════════ */
+function jumpToSection(id){
+  closeSidebar();
+  const el = document.getElementById(id);
+  if(el) setTimeout(() => el.scrollIntoView({behavior:'smooth', block:'start'}), 280);
+}
 function toggleSidebar(){
   const s=document.getElementById('sidebar');
   const o=document.getElementById('sidebar-overlay');
