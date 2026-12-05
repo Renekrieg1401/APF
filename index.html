@@ -307,6 +307,7 @@ button, a, [role="button"] {
 .article-item{border-left:1px solid var(--rule);padding-left:1.4rem}
 .article-item:first-child{border-left:none;padding-left:0}
 .article-title{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(.98rem,2vw,1.08rem);color:var(--ink);margin-bottom:.4rem;line-height:1.3}
+.article-date{font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.03em;color:var(--accent);margin-bottom:.5rem}
 .article-body{font-size:clamp(.88rem,1.6vw,.94rem);color:var(--body-text);line-height:1.62;margin-bottom:.5rem}
 .article-practice{font-size:.84rem;line-height:1.58;color:var(--muted);font-style:italic;margin-bottom:.4rem}
 .article-practice b{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
@@ -746,109 +747,130 @@ function buildStaticEdition() {
     featured_summary:`Das Pflegeneuordnungsgesetz (PNOG) hat den Gesetzgebungsprozess fortgesetzt: Referentenentwurf 05.06.2026 → Kabinettsbeschluss 30.09.2026 → Bundestag 1. Lesung 05.11.2026 → Bundesrat 1. Durchgang 20.11.2026. Die BMG-Gesetzesseite führt das Verfahren weiterhin als „laufend" — weitere Bundestagslesungen, der Bundesrat-2.-Durchgang und die Verkündung sind dort noch ohne Datum. Das PNOG ist damit zum jetzigen Stand noch kein verabschiedetes Gesetz; jede Zahl/Frist kann sich bis zur Verkündung ändern.`,
     featured_practice:`Noch keine Vertrags- oder Abrechnungsänderungen auf Basis des PNOG vornehmen — der Entwurf ist noch nicht verkündet. Verfahrensstand monatlich auf bundesgesundheitsministerium.de (Suchbegriff „Pflegeneuordnungsgesetz") gegenprüfen, da sich Inkrafttretens-Zeitpunkte noch verschieben können.`,
     featured_source:`BMG: Pflegeneuordnungsgesetz (PNOG), Verfahrensstand, Stand 20.11.2026 (bundesgesundheitsministerium.de, primär); PNOG-Referentenentwurf, BMG, 05.06.2026 (primär)`,
+    featured_dateLabel:`Verfahrensstand: Bundesrat 1. Durchgang 20.11.2026 · noch kein Recht`,
     stand:'Dezember 2026', stat_studies:15, stat_findings:20, stat_sources:11,
     stat_category:`PNOG-Entwurf: neue Budgets lösen Verhinderungspflege/Kurzzeitpflege ab (noch kein Recht) · QPR ambulant neu ab 01.07.2026 · Pflegemindestlohn in 2 Stufen bis 2027`,
     categories:{
       recht:[
         {title:`[Juni 2026] QPR Teil 1a + 1b: Stichtag 01. Juli 2026 — Prüfsystematik komplett neu`,
+         date:'2026-07-01', dateLabel:'Gültig seit 01.07.2026',
          summary:`Ab 01. Juli 2026 ersetzt die neue QPR ambulante Pflege Teil 1a (Pflegedienste) und Teil 1b (Betreuungsdienste) die bisherige Richtlinie von 2021 vollständig. Die Kernänderung: Qualität wird nicht mehr abstrakt bewertet, sondern personenbezogen, kriteriengestützt auf einer A–D-Skala. Dienste mit Spitzenbewertung werden künftig nach BEEP nur noch alle zwei Jahre statt jährlich geprüft (§114a SGB XI). Die Qualitätsdarstellungsvereinbarung (QDVA) tritt zeitgleich in Kraft und veröffentlicht Ergebnisse öffentlich vergleichbar. Quelle: MD-Bund (md-bund.de), AOK Gesundheitspartner, DMRZ — Juli 2026.`,
          practice:`Stichtag 01.07.2026: Jetzt QPR Teil 1a/1b von md-bund.de herunterladen. Interne Auditbegehung anhand der neuen A–D-Kriterien vor dem Stichtag durchführen. Alle Risikoassessments, Maßnahmenpläne und Verlaufsdokumentationen auf die neue personenbezogene Prüflogik ausrichten.`,
          source:`MD-Bund: QPR ambulante Pflege Teil 1a und Teil 1b, gültig ab 01.07.2026 (md-bund.de); AOK: Neue QPR ab Juli 2026 (aok.de/gp, September 2025)`},
         {title:`[Dezember 2026] Pflegemindestlohn: zwei Erhöhungsstufen (01.07.2026 + 01.07.2027) im Verordnungstext bestätigt`,
+         date:'2026-07-01', dateLabel:'1. Stufe seit 01.07.2026 · 2. Stufe ab 01.07.2027',
          summary:`Die 7. Pflegearbeitsbedingungenverordnung (PflegeArbbV, ausgefertigt 03.03.2026, § 2) legt zwei Erhöhungsstufen exakt fest: ab 01.07.2026 Pflegehilfskräfte 16,52 €/h, Pflegekräfte mit mind. einjähriger Ausbildung 17,80 €/h, Pflegefachkräfte 21,03 €/h — ab 01.07.2027 steigen dieselben Stufen auf 16,95 €/h, 18,26 €/h bzw. 21,58 €/h. Die Verordnung tritt laut § 7 am 01.07.2026 in Kraft und tritt nach § 6 mit Ablauf des 30.09.2028 wieder außer Kraft. Wegezeiten werden vollständig zum branchenspezifischen Pflegemindestentgelt vergütet (§ 2 Abs. 4); bei Bereitschaftsdienst gilt bis 64 Stunden/Monat nur der allgemeine gesetzliche Mindestlohn als Untergrenze, erst darüber hinaus greift das volle Pflegemindestentgelt (§ 2 Abs. 5).`,
          practice:`Lohnbuchhaltung und Dienstplankalkulationen auf beide Stufen vorbereiten — nicht nur auf 2026, sondern bereits jetzt auch auf die zweite Erhöhung zum 01.07.2027 einplanen. Alle Beschäftigten der drei Qualifikationsstufen prüfen — auch Teilzeit, geteilte Dienste und Bereitschaftszeiten müssen den jeweils geltenden Mindeststundenlohn erreichen.`,
          source:`7. Pflegearbeitsbedingungenverordnung, §§ 2/6/7, Ausfertigung 03.03.2026 (gesetze-im-internet.de, primär, Volltext-verifiziert 04.12.2026)`}
       ],
       wundversorgung:[
         {title:`[Juni 2026] BEEP-Gesetz: Wundversorgung eigenverantwortlich ab 01.01.2026`,
+         date:'2026-01-01', dateLabel:'In Kraft seit 01.01.2026',
          summary:`Mit dem BEEP-Gesetz (in Kraft seit 01.01.2026, BGBl. I Nr. 371 vom 29.12.2025) dürfen Pflegefachkräfte bestimmte heilkundliche Leistungen in der Wundversorgung eigenverantwortlich ohne ärztliche Einzelanordnung ausführen. Die konkreten Leistungsbereiche und Vergütungsregelungen werden durch Verträge der Selbstverwaltung festgelegt — Umsetzungsverträge befinden sich aktuell in Verhandlung. Voraussetzung ist der Nachweis einschlägiger Kompetenzen: Berufserfahrung plus staatliche Kompetenzfeststellung, bundeseinheitliche Weiterbildung oder anerkannte Zertifizierung (z.B. ICW, WTcert). Quelle: DMRZ, Bundesgesundheitsministerium — November/Dezember 2025.`,
          practice:`Dokumentieren Sie die Kompetenz jeder Pflegefachkraft für erweiterte Wundversorgung bereits jetzt. Sobald die Vergütungsverträge vorliegen, können eigenverantwortliche Leistungen sofort abgerechnet werden — Vorbereitung jetzt vermeidet Verzögerung.`,
          source:`BEEP-Gesetz: BGBl. I Nr. 371, 29.12.2025, in Kraft ab 01.01.2026; DMRZ: BEEP-Gesetz Auswirkungen ambulante Pflegedienste (Dezember 2025, dmrz.de)`},
         {title:`[Praxiswissen Juni] Phasengerechte Wundversorgung: Evidenzbasierte Auswahl moderner Wundauflagen`,
+         date:'2015-01-01', dateLabel:'DNQP-Standard, 1. Aktualisierung 2015',
          summary:`Die phasengerechte Wundversorgung nach dem TIME-Prinzip (Tissue, Infection, Moisture, Edge) ist evidenzbasierter Standard laut DNQP-Expertenstandard Chronische Wunden. Studien zeigen, dass feuchte Wundversorgung mit modernen Wundauflagen (Hydrokolloide, Schaumverbände, Alginate) die Heilungszeit chronischer Wunden gegenüber trockener Versorgung um durchschnittlich 40% verkürzt. In der ambulanten Pflege wird das Potential noch unzureichend genutzt: Laut DNQP-Analyse 2023 werden in über 30% der Fälle ungeeignete Materialien eingesetzt.`,
          practice:`Überprüfen Sie bei allen Pflegebedürftigen mit chronischen Wunden: Entspricht die aktuelle Auflage der aktuellen Wundphase? Nutzen Sie den Wundassessment-Bogen des DNQP (Expertenstandard 2015, 1. Aktualisierung) als Grundlage für das nächste Pflegegespräch mit dem Hausarzt.`,
          source:`DNQP: Expertenstandard Pflege von Menschen mit chronischen Wunden, 1. Aktualisierung 2015; Cochrane: Wound dressings for chronic wounds, Review 2023`}
       ],
       demenz:[
         {title:`[Juni 2026] BEEP: Eigenverantwortliche kognitive Aktivierung für Pflegefachkräfte`,
+         date:'2026-01-01', dateLabel:'In Kraft seit 01.01.2026',
          summary:`Das BEEP-Gesetz (01.01.2026) erweitert die Befugnisse von Pflegefachkräften ausdrücklich auf kognitive Aktivierungsmaßnahmen bei Demenzerkrankungen — ohne ärztliche Einzelanordnung. Pflegefachpersonen können pflegerischen Bedarf selbst feststellen und entsprechend handeln, auch wenn keine ärztliche Diagnose vorliegt. Die Qualifikationsvoraussetzungen (staatliche Kompetenzfeststellung oder anerkannte Weiterbildung) werden je Bundesland konkretisiert. DEKRA-zertifizierte Demenzexperten/-expertinnen gelten als anerkannte Weiterbildung im Sinne des BEEP. Quelle: Forum-Verlag, Relias, Paritätischer — Januar 2026.`,
          practice:`Sichten Sie den Qualifizierungsstand Ihrer Fachkräfte für die Demenzbegleitung (z.B. DEKRA-Zertifizierung). Sobald die Selbstverwaltungsverträge zur Vergütung vorliegen, können eigenverantwortliche Aktivierungsleistungen direkt abgerechnet werden.`,
          source:`BEEP-Gesetz: BGBl. I Nr. 371, 29.12.2025; Forum-Verlag: Pflegekompetenzgesetz/BEEP 2026; Paritätischer: BEEP-Gesetz Stellungnahme, Dezember 2025`},
         {title:`[Juni 2026] QPR neu: Kognition und Selbstversorgung als A–D-Prüfkriterium`,
+         date:'2026-07-01', dateLabel:'Gültig seit 01.07.2026',
          summary:`Die neue QPR ambulant (ab 01.07.2026) bewertet kognitive Beeinträchtigungen und Selbstversorgungskompetenz erstmals als eigenständige personenbezogene Prüfbereiche auf einer A–D-Skala. Geprüft wird: aktuelle Einschätzung des kognitiven Status (z.B. MMSE, MOCA oder gleichwertig), dokumentierte individuelle Maßnahmenplanung und Nachweis der Wirksamkeitsüberprüfung. Fehlende oder veraltete Assessments (>3 Monate) führen direkt zur Abwertung. Quelle: Lindera, ppm-online, Careproof — Februar/April 2026.`,
          practice:`Prüfen Sie vor dem 01.07.2026 für alle Pflegebedürftigen mit kognitiver Einschränkung: Liegt ein aktuelles Assessment vor? Ist die Maßnahmenplanung individuell und nachvollziehbar dokumentiert? Veraltete Standardformulierungen in der Pflegeplanung sind ein Prüfungsrisiko.`,
          source:`MD-Bund: QPR ambulante Pflege Teil 1a, gültig ab 01.07.2026 (md-bund.de); Lindera: Neue QPR 2026 Mobilität und Sturzprävention (Februar 2026, lindera.de)`}
       ],
       medikamente:[
         {title:`[Juni 2026] BEEP: Eigenverantwortliche Medikamentenanwendung — Umsetzungsverträge ausstehend`,
+         date:'2026-01-01', dateLabel:'In Kraft seit 01.01.2026',
          summary:`Das BEEP-Gesetz (01.01.2026) ermächtigt Pflegefachkräfte zur eigenverantwortlichen Anwendung definierter Arzneimittelgruppen (u.a. Laxantien, Elektrolytlösungen, topische Wundmittel, Antiemetika). Die verbindliche Festlegung der Leistungsbereiche und Abrechnungsmodalitäten erfolgt über Verträge der Selbstverwaltung (GKV-Spitzenverband / Pflegeverbände) — diese befinden sich aktuell in Verhandlung. Laut Bundesgesundheitsministerium entstehen durch das BEEP jährliche Entlastungen von rund 98 Millionen Euro für Einrichtungen. Quelle: DMRZ, BMG, Pflegenetzwerk Deutschland — Januar/Februar 2026.`,
          practice:`Bereiten Sie schon jetzt ein internes Schulungskonzept für die erweiterte Medikamentenkompetenz vor. Listen Sie alle Pflegefachkräfte mit einschlägiger Berufserfahrung auf — nach Vertragsabschluss kann die Abrechnung sofort beginnen.`,
          source:`BEEP-Gesetz: BGBl. I Nr. 371, 29.12.2025; Pflegenetzwerk Deutschland: BEEP — weniger Bürokratie (Februar 2026); DMRZ: BEEP-Gesetz ambulante Pflegedienste (Dezember 2025)`},
         {title:`[Praxiswissen Juni] Polypharmazie bei älteren Pflegebedürftigen: Systematisches Medikamentenreview`,
+         date:'2021-01-01', dateLabel:'AWMF-Leitlinie S2e, Stand 2021',
          summary:`Pflegebedürftige ab Pflegegrad 3 nehmen im Durchschnitt 7–9 Dauerpräparate gleichzeitig ein (Quelle: Barmer Pflegereport 2024). Laut FORTA-Klassifikation (Fit fOR The Aged) sind bei über 70-Jährigen durchschnittlich 2–3 Medikamente als potentiell unangemessen einzustufen (PRISCUS-Liste 2023-Update). Ambulante Pflegefachkräfte haben eine Schlüsselrolle bei der Erkennung von UAW, Interaktionen und Non-Adhärenz — AWMF-Leitlinie Multimedikation S2e empfiehlt systematisches Pflegemonitoring.`,
          practice:`Initiieren Sie bei allen Pflegebedürftigen mit ≥5 Dauerpräparaten einmal jährlich ein strukturiertes Medikationsgespräch mit dem Hausarzt. Nutzen Sie die PRISCUS-2.0-Liste (2023) als Checkliste für potentiell inadäquate Medikamente bei Älteren.`,
          source:`AWMF: S2e-Leitlinie Multimedikation, AWMF 053-043 (2021); PRISCUS 2.0 — Aktualisierte Liste potenziell inadäquater Medikamente für ältere Menschen (2023); Barmer: Pflegereport 2024`}
       ],
       hygiene:[
         {title:`[Juni 2026] QPR Teil 1a: Qualitätsbereich 3 — Hygienemanagement als Prüffeld`,
+         date:'2026-07-01', dateLabel:'Gültig seit 01.07.2026',
          summary:`Die neue QPR ambulante Pflege Teil 1a (ab 01.07.2026) führt Hygienemanagement und Infektionsprävention als eigenständigen Qualitätsbereich 3 (einrichtungsbezogene Qualitätsaspekte) ein. Geprüft werden: aktuelles Hygiene-Rahmenkonzept, Nachweis Hygienebeauftragter mit Qualifikation, Schulungsnachweise aller Mitarbeiter (mindestens jährlich), sowie dokumentiertes Ausbruchsmanagement. Lücken im Qualitätsbereich 3 gehen direkt in die Gesamtbewertung A–D ein. Quelle: DMRZ, MD-Bund — Dezember 2025 / Juli 2026.`,
          practice:`Prüfen Sie bis 01.07.2026: Liegt ein aktuelles, unterzeichnetes Hygiene-Rahmenkonzept vor? Ist eine qualifizierte Hygienebeauftragte benannt und dokumentiert? Sind Schulungsnachweise für alle Mitarbeiter lückenlos? Diese drei Punkte werden in QPR Qualitätsbereich 3 direkt abgefragt.`,
          source:`MD-Bund: QPR ambulante Pflege Teil 1b §71 SGB XI, ab 01.07.2026 (dmrz.de, Dezember 2025); MD-Bund: QPR Teil 1a Ambulante Pflegedienste, gültig ab 01.07.2026`},
         {title:`[Praxiswissen Juni] Händehygiene in der ambulanten Pflege: 5-Momente-Regel korrekt anwenden`,
+         date:'2022-01-01', dateLabel:'WHO-Standard 2009, Cochrane-Review 2022',
          summary:`Die WHO-5-Momente-Händehygiene ist der evidenzbasierte Goldstandard zur Infektionsprävention (WHO 2009, bestätigt Cochrane Review 2022). In der ambulanten Pflege zeigen Studien eine Compliance-Rate von nur 40–60% — deutlich unter dem stationären Bereich. Häufigste Fehler: kein Desinfektionsmittel am Körper getragen, Handschuhe als Desinfektionsersatz, zu kurze Einreibezeit (<30 Sekunden). Das RKI empfiehlt die 5-Momente-Regel explizit auch für häusliche Pflegesettings.`,
          practice:`Führen Sie eine ungeplante Team-Kurzschulung (15 Min.) mit Hands-on-Übung der 5-Momente durch. Ausreichend Taschendesinfektionsmittel für alle Mitarbeiter sicherstellen — Nachfüllsysteme sind günstiger und nachhaltiger als Einzelflaschen.`,
          source:`WHO: My 5 Moments for Hand Hygiene (who.int/infection-prevention); RKI: Händehygiene in ambulanten Pflegediensten (rki.de); Cochrane: Hand hygiene to reduce community spread of infections, Review 2022`}
       ],
       sturz:[
         {title:`[Juni 2026] QPR neu: Sturzprävention — personenbezogene A–D-Bewertung ab 01.07.2026`,
+         date:'2026-07-01', dateLabel:'Gültig seit 01.07.2026',
          summary:`Die neue QPR Teil 1a (ab 01.07.2026) bewertet Sturzprävention als zentrales personenbezogenes Qualitätskriterium auf der A–D-Skala. Geprüft werden: aktuelles standardisiertes Sturzrisiko-Assessment (z.B. STRATIFY, Tinetti, Morse), individuelle Maßnahmenplanung mit nachvollziehbarem Bezug zum Assessment-Ergebnis, und dokumentierter Nachweis der Wirksamkeitsüberprüfung. Ein standardmäßiger "Sturzrisiko vorhanden — Maßnahmen eingeleitet"-Eintrag ohne individuelle Ausführung wird im neuen System als unzureichend bewertet. Quelle: Lindera, PPM-online, Careproof — Februar/April 2026.`,
          practice:`Überprüfen Sie bis 01.07.2026 alle Pflegebedürftigen: Ist das Assessment ≤3 Monate alt, standardisiert und mit Punktwert dokumentiert? Ist die Maßnahmenplanung individuell und nicht standardisiert ausgefüllt? Leere oder generische Textbausteine jetzt durch individuelle Formulierungen ersetzen.`,
          source:`MD-Bund: QPR ambulante Pflege Teil 1a, gültig ab 01.07.2026 (md-bund.de); Lindera: Neue QPR — Mobilität und Sturzprävention (Februar 2026, lindera.de); Careproof: Neue QPR ab 2026 (careproof.eu)`},
         {title:`[Juni 2026] BEEP + Prävention: Ambulante Pflegefachkräfte empfehlen Präventionsangebote`,
+         date:'2026-01-01', dateLabel:'In Kraft seit 01.01.2026',
          summary:`Das BEEP-Gesetz (01.01.2026) verpflichtet ambulante Pflegefachkräfte und Pflegeberater erstmals, Pflegebedürftige aktiv über Präventionsangebote zu informieren und passgenaue Empfehlungen auszusprechen — darunter explizit Sturzprophylaxe-Kurse (§5 SGB XI neu). Die Leistung ist für Pflegebedürftige ab Pflegegrad 1 abrufbar. Kurse können wohnortnah oder online stattfinden und werden von den Pflegekassen gefördert. Quelle: Pflege.de, curabox, Korian — Januar/April 2026.`,
          practice:`Recherchieren Sie lokale und Online-Sturzprophylaxekurse (z.B. über Ihre Pflegekasse oder vdek.com/Präventionskurse) und legen Sie eine aktuelle Kursübersicht für Ihre Pflegebedürftigen an. Empfehlung dokumentieren und Reaktion des Pflegebedürftigen festhalten.`,
          source:`BEEP-Gesetz §5 SGB XI (neu), BGBl. I Nr. 371, 29.12.2025; Pflege.de: Pflege 2026 Prävention (April 2026); Korian: Pflegereform 2026 (Januar 2026)`}
       ],
       ernaehrung:[
         {title:`[Juni 2026] DiPA-Reform: 40 € App + 30 € Unterstützung — ambulante Dienste abrechnungsberechtigt`,
+         date:'2026-01-01', dateLabel:'In Kraft seit 01.01.2026',
          summary:`Seit 01.01.2026 (BEEP-Gesetz) wird das digitale Pflegeanwendungsbudget aufgeteilt: 40 € monatlich für die DiPA-Nutzung (z.B. Ernährungsmonitoring-App) und zusätzlich 30 € für Einrichtung, Anleitung und Begleitung durch einen ambulanten Pflegedienst. Ambulante Dienste sind damit erstmals direkt abrechnungsberechtigt für DiPA-Unterstützungsleistungen (bisher nur Pflegebedürftige mit Erstattungsanspruch). Für Pflegebedürftige mit Ernährungsrisiko sind DiPAs mit Ernährungs-Tracking als Ergänzung zum MNA-SF besonders relevant. Quelle: Pflegebox.de, Korian, Pflege-Dschungel — Januar 2026.`,
          practice:`Informieren Sie alle Pflegebedürftigen ab Pflegegrad 1 über die neue DiPA-Regelung. Für Pflegebedürftige mit Ernährungsrisiko: geeignete DiPA recherchieren (DiGA-/DiPA-Verzeichnis unter bfarm.de), Antrag bei Pflegekasse unterstützen, und Unterstützungsleistung (30 €) dokumentiert abrechnen.`,
          source:`BEEP-Gesetz §40a SGB XI (neu), BGBl. I Nr. 371, 29.12.2025; Pflegebox.de: Was ändert sich 2026 (Februar 2026); Korian: Pflegereform 2026 (Januar 2026)`},
         {title:`[Praxiswissen Juni] MNA-SF korrekt anwenden: Häufige Fehler in der ambulanten Praxis`,
+         date:'2017-01-01', dateLabel:'DNQP-Standard 2017',
          summary:`Das Mini Nutritional Assessment Short Form (MNA-SF) ist laut DNQP-Expertenstandard Ernährungsmanagement (2017) das validierte Screeninginstrument der Wahl für ältere Pflegebedürftige. In der Praxis werden laut DNQP-Implementierungsstudie 2022 drei Fehler besonders häufig beobachtet: (1) Körpergewicht wird geschätzt statt gemessen, (2) Item "akuter Krankheitsstress" wird bei chronisch kranken Personen falsch bewertet, (3) BMI wird bei Bettlägerigen nicht durch Wadenmessung ersetzt. Jeder dieser Fehler kann das Ergebnis um eine Kategorie verschieben.`,
          practice:`Stellen Sie sicher, dass das Körpergewicht mindestens monatlich tatsächlich gemessen wird (Waage, keine Schätzung). Bei Bettlägerigen oder Rollstuhlfahrern: Wadenumfang messen und den MNA-SF-Substitutwert nutzen (Tabelle im DNQP-Formular). Befund und Datum dokumentieren.`,
          source:`DNQP: Expertenstandard Ernährungsmanagement zur Sicherung und Förderung der oralen Ernährung in der Pflege (2017); Nestle: MNA-SF Handbuch (mna-elderly.com)`}
       ],
       schmerz:[
         {title:`[Juni 2026] QPR neu: Schmerzassessment als personenbezogenes A–D-Prüfkriterium`,
+         date:'2026-07-01', dateLabel:'Gültig seit 01.07.2026',
          summary:`Die neue QPR ambulante Pflege Teil 1a (ab 01.07.2026) führt Schmerzerfassung und Schmerzmanagement als eigenständiges personenbezogenes Prüfkriterium ein. Geprüft wird: regelmäßige Schmerzerfassung mit validiertem Instrument (NRS, VRS, BESD bei Demenz), individuelle Maßnahmenplanung bei NRS ≥3, und dokumentierte Wirksamkeitskontrolle. Bei Personen mit kognitiver Einschränkung muss ein demenzspezifisches Instrument (BESD, ZOPA) verwendet werden — NRS allein gilt als unzureichend. Quelle: MD-Bund, PPM-online — 2026.`,
          practice:`Überprüfen Sie bis 01.07.2026 alle Pflegebedürftigen mit bekanntem Schmerzgeschehen: Wird ein altersgerechtes und kognitionsadaptiertes Instrument eingesetzt? Liegt eine aktuelle Maßnahmenplanung vor? Ist die Wirksamkeit der Schmerzintervention dokumentiert? Diese drei Punkte werden in QPR direkt bewertet.`,
          source:`MD-Bund: QPR ambulante Pflege Teil 1a, gültig ab 01.07.2026 (md-bund.de); PPM-online: QPR 2026 Änderungen (April 2026, ppm-online.org)`},
         {title:`[Praxiswissen Juni] BESD-Skala bei Demenz: Schmerzerfassung ohne Selbstauskunft`,
+         date:'2019-01-01', dateLabel:'AWMF S3-Leitlinie 2019',
          summary:`Die Beobachtungsskala zur Beurteilung von Schmerzen bei Demenz (BESD/PAINAD) ist das in Deutschland meistempfohlene Instrument für Pflegebedürftige, die ihren Schmerz nicht verbal äußern können (AWMF S3-Leitlinie Schmerz bei älteren Menschen, 2019). Die BESD bewertet 5 Beobachtungsdimensionen: Atmung, Lautäußerungen, Gesichtsausdruck, Körpersprache, Trostbarkeit — jeweils 0–2 Punkte. Ein Gesamtwert ≥2 gilt als Hinweis auf behandlungsbedürftigen Schmerz. In der ambulanten Pflege wird BESD laut DNQP-Daten in weniger als 40% der Demenzsituationen eingesetzt.`,
          practice:`Stellen Sie BESD-Bögen für alle Pflegebedürftigen mit mittelschwerer bis schwerer Demenz (MMSE ≤15) als Standarddokument in der Pflegeakte bereit. Schulen Sie alle Mitarbeiter in der BESD-Anwendung — das Instrument ist einfach, gut validiert und der Einsatz ist jetzt QPR-relevant.`,
          source:`AWMF: S3-Leitlinie Schmerzassessment bei älteren Menschen, AWMF 145-001 (2019); DNQP: Expertenstandard Schmerzmanagement in der Pflege bei chronischen Schmerzen (2015, 1. Aktualisierung)`}
       ],
       pnog:[
         {title:`[Dezember 2026] PNOG: Bundestag 1. Lesung + Bundesrat 1. Durchgang absolviert — noch KEIN geltendes Recht`,
+         date:'2026-11-20', dateLabel:'Verfahrensstand: Bundesrat 1. Durchgang 20.11.2026 · noch kein Recht',
          summary:`Das Pflegeneuordnungsgesetz (PNOG) hat den Gesetzgebungsprozess fortgesetzt: Referentenentwurf 05.06.2026 → Kabinettsbeschluss 30.09.2026 → Bundestag 1. Lesung 05.11.2026 → Bundesrat 1. Durchgang 20.11.2026. Die BMG-Gesetzesseite führt das Verfahren weiterhin als „laufend" — weitere Bundestagslesungen, der Bundesrat-2.-Durchgang und die Verkündung sind dort noch ohne Datum. Das PNOG ist damit zum jetzigen Stand noch kein verabschiedetes Gesetz; jede Zahl/Frist kann sich bis zur Verkündung ändern.`,
          practice:`Noch keine Vertrags- oder Abrechnungsänderungen auf Basis des PNOG vornehmen — der Entwurf ist noch nicht verkündet. Verfahrensstand monatlich auf bundesgesundheitsministerium.de (Suchbegriff „Pflegeneuordnungsgesetz") gegenprüfen, da sich Inkrafttretens-Zeitpunkte noch verschieben können.`,
          source:`BMG: Pflegeneuordnungsgesetz (PNOG), Verfahrensstand, Stand 20.11.2026 (bundesgesundheitsministerium.de, primär); PNOG-Referentenentwurf, BMG, 05.06.2026 (primär)`,
          teaser:`Das Pflegeneuordnungsgesetz (PNOG) soll die Pflegeversicherung ab 2027/2028 grundlegend umbauen. Der Bundestag hat es am 5. November 2026 zum ersten Mal beraten, der Bundesrat am 20. November 2026 zum ersten Mal dazu Stellung genommen — beides sind Zwischenschritte, keine endgültigen Beschlüsse. Es fehlen noch weitere Lesungen im Bundestag und die abschließende Zustimmung des Bundesrats, bevor das Gesetz tatsächlich gilt.`,
          enacted:false},
         {title:`[Dezember 2026] PNOG-Entwurf: vier neue Budgets ab geplant 01.01.2027 lösen § 42a-Kombibudget ab`,
+         date:'2026-06-05', dateLabel:'Referentenentwurf 05.06.2026 · geplant ab 01.01.2027 (noch kein Recht)',
          summary:`Laut PNOG-Referentenentwurf (§§ 36–39, 45b SGB XI) sollen vier neue Budgets das bisherige § 42a-Kombibudget (3.539 €/Jahr) ablösen: Sachleistungsbudget (§ 36: 889/1.590/2.089/2.529 €/Monat, PG2–5), Entlastungsbudget (§ 37: 386/638/889/1.079 €/Monat, PG2–5, Halbierung in den ersten 3 Monaten nach Neu-Einstufung PG2/3), Sozialraumbudget (§ 45b: 175 €/Monat, unter 25 Jahren 300 €/Monat), Überbrückungsbudget (§ 39: bis 1.855 €/Jahr PG2/3, bis 2.285 €/Jahr PG4/5). § 38 erlaubt eine Kombinationsleistung nur zwischen Sach- und Entlastungsbudget. Zusätzlich soll ab geplant 01.01.2028 der bisherige Beratungsbesuch (§ 37.3, endet 31.12.2027) durch eine neue „Pflegebegleitung" ersetzt werden. Alle Beträge/Termine sind Entwurfsstand, nicht verkündetes Recht.`,
          practice:`Beträge/Termine als Planungsgrundlage nutzen, aber vor jeder Kommunikation an Klienten/Mitarbeitende den Verkündungsstatus gegenprüfen. Sobald das Gesetz verkündet ist: Abrechnungssysteme auf die vier neuen Budgets statt § 42a umstellen, Beratungsverträge auf die Pflegebegleitung ab 01.01.2028 vorbereiten.`,
          source:`PNOG-Referentenentwurf, BMG, §§ 36–39/45b, 05.06.2026 (primär, Volltext-geprüft über care-reform-navigator/BmgScraper); AOK-Portal PNOG, Finanzierungszahlen (aok.de/pp/gesetz/pnog, sekundär)`,
          teaser:`Im Entwurf sollen die bisherigen Leistungen für Verhinderungspflege und Kurzzeitpflege (bisher gemeinsam bis 3.539 € pro Jahr) durch ein neues „Überbrückungsbudget" ersetzt werden — und dabei gedeckelt und nach Pflegegrad gestaffelt: bis 1.855 € pro Jahr für Pflegegrad 2/3, bis 2.285 € pro Jahr für Pflegegrad 4/5. Daneben entstehen drei weitere neue Budgets für Sachleistungen, Entlastung im Alltag und soziale Teilhabe im Wohnumfeld. Noch ist nichts davon beschlossen.`,
          enacted:false},
         {title:`[Dezember 2026] PNOG: Scharfe Kritik bei Bundestags-Anhörung — Koalition kündigt Nachbesserung bei Entlastungsbetrag und Verhinderungspflege an`,
+         date:'2026-11-25', dateLabel:'Anhörung 25.11.2026 · Nachbesserung angekündigt',
          summary:`Bei der 1. Lesung am 05.11.2026 kritisierte die Opposition den Entwurf scharf: Die Grünen (Simone Fischer) warnten, Pflegegrad-1-Versicherte verlören 2027 den Entlastungsbetrag, während die neue Pflegebegleitung erst 2029 beginne — eine Versorgungslücke. Zur geplanten Streichung der Verhinderungspflege sagte sie: „Streichen ist keine Reform." Die Linke (Luigi Pantisano) forderte den Erhalt der Verhinderungspflege als eigenständigen Anspruch (Antrag Drs. 21/8927) und dessen Ausweitung auf Pflegegrad 1. Bundesgesundheitsminister Carsten Linnemann (CDU) kündigte daraufhin „einige wichtige Änderungen" an: Die Umstellung bei Entlastungsbetrag und Verhinderungspflege dürfe Betroffene nicht überfordern, „harte Brüche" Anfang 2027 müssten vermieden werden — der Entwurf werde nachgebessert. Auch CDU/CSU (Simone Borchardt) und SPD (Dagmar Schmidt) kündigten Nachbesserungen bei Alltagshilfen und Sozialraumbudget an. Bei der öffentlichen Anhörung am 25.11.2026 (Gesundheitsausschuss) bestätigten Sachverständige die Kritik: Der Deutsche Pflegerat warnte vor höheren Zugangsschwellen zu den Pflegegraden 1–3, der GKV-Spitzenverband vor einem SPV-Finanzierungsdefizit von rund 7,5 Mrd. € für 2027, die BAGSO hielt die Umstellung zum Jahreswechsel für „nahezu unmöglich", und Pflegedienstbetreiberin Melanie Waschkowski fürchtete um die Existenz von Pflegediensten, falls die Verhinderungspflege wegfällt. Ein erster Koalitions-Änderungsantrag (Ausschussdrucksache 21(14)131) betrifft bislang nur Meldefristen für Arbeitgeber — die angekündigten inhaltlichen Nachbesserungen bei Entlastungsbetrag/Verhinderungspflege stehen zum Stand 04.12.2026 noch aus.`,
          practice:`Der Entwurf wird sich voraussichtlich noch ändern, insbesondere bei Entlastungsbetrag und Verhinderungspflege — vor einer verbindlichen Beratung von Klient:innen zu diesen konkreten Punkten den finalen, verkündeten Gesetzestext abwarten, nicht den jetzigen Entwurfsstand als gesichert kommunizieren. Zweite/dritte Lesung und Verkündungstermin weiter über diese Rubrik verfolgen.`,
          source:`Deutscher Bundestag: „Koalition signalisiert Bereitschaft zur Nachbesserung der Pflegereform", Textarchiv kw45 (bundestag.de, primär); Deutscher Bundestag: Öffentliche Anhörung Gesundheitsausschuss PNOG, 25.11.2026 (bundestag.de, primär)`,
          teaser:`Nach scharfer Kritik von Opposition UND Sachverständigen (Deutscher Pflegerat, GKV-Spitzenverband, BAGSO) hat die Koalition bereits angekündigt, den Entwurf bei Entlastungsbetrag und Verhinderungspflege nachzubessern — Gesundheitsminister Linnemann: „harte Brüche" Anfang 2027 müssten vermieden werden. Was genau sich ändert, ist noch offen; ein erster Änderungsantrag betrifft bislang nur Meldefristen.`,
          enacted:false},
         {title:`[Dezember 2026] PNOG einfach erklärt: Worum geht es bei der Pflegereform überhaupt?`,
+         date:'2026-06-05', dateLabel:'Hintergrund seit Referentenentwurf 05.06.2026',
          summary:`PNOG steht für „Pflegeneuordnungsgesetz" — ein Gesetzentwurf der Bundesregierung, der die gesetzliche Pflegeversicherung (SGB XI) grundlegend umbauen soll. Ziel laut Entwurf: Die bisher unübersichtliche Vielzahl einzelner Leistungen (Sachleistung, Entlastungsbetrag, Verhinderungspflege, Kurzzeitpflege, Tages-/Nachtpflege u. a.) wird zu wenigen neuen „Budgets" zusammengefasst, die Pflegebedürftige flexibler je nach eigenem Bedarf einsetzen können sollen. Außerdem soll der bisherige Beratungsbesuch (§ 37.3 SGB XI) durch eine neue, umfassendere „Pflegebegleitung" ersetzt werden. Das Gesetz durchläuft aktuell den parlamentarischen Gesetzgebungsprozess (Referentenentwurf → Kabinett → Bundestag → Bundesrat) und ist noch NICHT in Kraft — alle genannten Zahlen und Termine können sich bis zur endgültigen Verabschiedung noch ändern.`,
          practice:`Für Pflegedienste und Angehörige gilt: Aktuell weiterhin die bestehenden Regelungen (§§ 36 ff. SGB XI, geltende Fassung) anwenden. Verfahrensstand über diese Rubrik oder direkt auf bundesgesundheitsministerium.de verfolgen, bevor Verträge oder Beratungen auf Basis des PNOG-Entwurfs geändert werden.`,
          source:`BMG: Pflegeneuordnungsgesetz (PNOG), Übersicht und Verfahrensstand (bundesgesundheitsministerium.de, primär)`}
@@ -860,22 +882,20 @@ function buildStaticEdition() {
 /* ═══════════════════════════════════════════
    RENDER JOURNAL
 ═══════════════════════════════════════════ */
-const MONTHS_DE = {januar:0,februar:1,märz:2,maerz:2,april:3,mai:4,juni:5,juli:6,august:7,september:8,oktober:9,november:10,dezember:11};
-// Extrahiert einen sortierbaren Monats-/Jahreswert aus dem "[Monat Jahr]"-Tag im Titel —
-// René-Direktive "sortiere alles nach Veröffentlichung": neueste Beiträge (z.B. PNOG
-// Dezember 2026) zuerst, unabhängig vom Verkündungsstatus (auch Vorbereitungsphasen zählen).
-function dateKeyOf(title){
-  const m = (title||'').match(/\[([^\]]+)\]/);
-  if(!m) return -1;
-  const tag = m[1].toLowerCase();
-  const yearMatch = tag.match(/(\d{4})/);
-  const year = yearMatch ? parseInt(yearMatch[1],10) : 2026;
-  let monthIdx = 0;
-  for(const name in MONTHS_DE){ if(tag.includes(name)){ monthIdx = MONTHS_DE[name]; break; } }
-  return year*12 + monthIdx;
+// René-Fund 2026-12-05: Sortierung nach dem groben "[Monat Jahr]"-Titel-Tag war
+// nicht nachvollziehbar genug (Tag = Redaktionsdatum, nicht das echte Rechts-/
+// Wirkungsdatum). Jetzt sortiert jeder Beitrag nach seinem expliziten `date`-Feld
+// (ISO, z.B. das tatsächliche Inkrafttretens- oder Verfahrensdatum) — sichtbar
+// als `dateLabel` unter jedem Titel, damit nachvollziehbar ist, wann sich etwas
+// von Gesetzes wegen geändert hat bzw. welchen Stand ein Fachbeitrag hat.
+function dateKeyOf(item){
+  const d = item && item.date;
+  if(!d) return -1;
+  const t = Date.parse(d);
+  return isNaN(t) ? -1 : t;
 }
 function latestDateKey(findings){
-  return (findings||[]).reduce((max,f) => Math.max(max, dateKeyOf(f.title)), -1);
+  return (findings||[]).reduce((max,f) => Math.max(max, dateKeyOf(f)), -1);
 }
 
 function renderJournal(data) {
@@ -906,7 +926,7 @@ function renderJournal(data) {
     lead.innerHTML = `
       <div class="lead-kicker">★ Schlagzeile des Tages</div>
       <div class="lead-headline">${esc(data.featured_title)}</div>
-      <div class="lead-byline">Redaktion APF·Monitor</div>
+      <div class="lead-byline">Redaktion APF·Monitor ${data.featured_dateLabel ? '· 📅 ' + esc(data.featured_dateLabel) : ''}</div>
       <div class="lead-cols">
         <p>${esc(data.featured_summary)}</p>
         <p class="practice-inline"><b>Praxisimplikation —</b> ${esc(data.featured_practice)}</p>
@@ -920,12 +940,13 @@ function renderJournal(data) {
   const sortedCategories = [...CATEGORIES].sort((a,b) =>
     latestDateKey((data.categories||{})[b.id]) - latestDateKey((data.categories||{})[a.id]));
   sortedCategories.forEach(cat => {
-    const findings = [...((data.categories||{})[cat.id]||[])].sort((a,b) => dateKeyOf(b.title) - dateKeyOf(a.title));
+    const findings = [...((data.categories||{})[cat.id]||[])].sort((a,b) => dateKeyOf(b) - dateKeyOf(a));
     let fHtml = '';
     findings.forEach(f => {
       if(f.enacted===false && !isProUser()){
         fHtml += `<div class="article-item">
           <div class="article-title">${esc(f.title||'')}</div>
+          ${f.dateLabel ? `<div class="article-date">📅 ${esc(f.dateLabel)}</div>` : ''}
           <div class="article-body">${esc(f.teaser||f.summary||'')}</div>
           <div class="article-locked">🔒 Noch nicht verkündetes Recht, Stand s. o. — vollständige Fachanalyse (Praxisimplikation + Quellenprüfung) mit APF·Monitor Pro bereits jetzt lesbar.</div>
         </div>`;
@@ -933,6 +954,7 @@ function renderJournal(data) {
       }
       fHtml += `<div class="article-item">
         <div class="article-title">${esc(f.title||'')}</div>
+        ${f.dateLabel ? `<div class="article-date">📅 ${esc(f.dateLabel)}</div>` : ''}
         <div class="article-body">${esc(f.summary||'')}</div>
         <div class="article-practice"><b>Pflegealltag —</b> ${esc(f.practice||'')}</div>
         <div class="article-source">▸ ${esc(f.source||'')}</div>
