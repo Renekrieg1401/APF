@@ -187,8 +187,7 @@
   angehoben — beim Toggle-Switch per unsichtbarem Tap-Padding um den
   unveränderten visuellen 42x24-Track. Alle 13 übrigen geprüften
   Kontrastkombinationen bereits PASS (teils 8-17:1 Puffer).
-- **Noch offen in der Agentenkette:** `business-finance`
-  (Abo-Preismodell-Konsistenz), `quality-management`
+- **Noch offen in der Agentenkette:** `quality-management`
   (Prozess/Doku-Vollständigkeit dieser sehr langen Session),
   `product-acceptance` (ganzheitliche Schlussabnahme nach den heutigen
   strukturellen Änderungen).
