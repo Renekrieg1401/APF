@@ -210,17 +210,25 @@ button, a, [role="button"] {
 }
 .sidebar-overlay.active{display:block}
 
-/* ── SIDEBAR ── */
+/* ── SIDEBAR — Glassmorphism, 1:1-Mechanik von pflege-faktencheck.de übernommen
+   (schwebende abgerundete Glasfläche statt randständigem Drawer), Farben bleiben
+   APF-eigen (dunkles Ink-Glas statt Bronze/Navy) ── */
 .sidebar{
-  width:min(300px,82vw);background:var(--ink);
+  width:min(300px,82vw);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 8%),
+    rgba(15,14,12,.78);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:20px;
   display:flex;flex-direction:column;
-  position:fixed;top:0;left:0;
-  height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;
+  position:fixed;top:14px;left:14px;bottom:14px;
+  height:auto;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);
   overflow-y:auto;-webkit-overflow-scrolling:touch;
-  transform:translateX(-100%);
+  backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);
+  transform:translateX(calc(-100% - 28px));
   transition:transform .28s cubic-bezier(.22,1,.36,1);
   z-index:200;
-  box-shadow:4px 0 32px rgba(0,0,0,.45);
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08);
   /* Safe area: left notch (landscape) + bottom bar */
   padding-left: env(safe-area-inset-left, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -228,8 +236,8 @@ button, a, [role="button"] {
 .sidebar.open{transform:translateX(0)}
 .sidebar-head{
   padding:.9rem 1.1rem .65rem;
-  border-bottom:1px solid #252520;
-  position:sticky;top:0;background:var(--ink);z-index:1;
+  border-bottom:1px solid rgba(255,255,255,.12);
+  position:sticky;top:0;z-index:1;
 }
 .sidebar-close{
   display:none;float:right;
@@ -247,7 +255,13 @@ button, a, [role="button"] {
   text-transform:uppercase;color:#555;margin-top:.15rem;
 }
 .sidebar-list{flex:1;padding:1.1rem;font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--rule);line-height:1.8}
-.sidebar-footer{padding:.65rem 1.1rem;border-top:1px solid #1e1e1a;font-family:'JetBrains Mono',monospace;font-size:.55rem;color:#2a2a26;letter-spacing:.04em;line-height:1.7}
+.sidebar-footer{padding:.65rem 1.1rem;border-top:1px solid rgba(255,255,255,.12);font-family:'JetBrains Mono',monospace;font-size:.55rem;color:#2a2a26;letter-spacing:.04em;line-height:1.7}
+.update-btn{display:flex;align-items:center;justify-content:center;gap:.45rem;width:100%;margin-top:.8rem;
+  font-family:'JetBrains Mono',monospace;font-weight:700;font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;color:#ccc;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:99px;min-height:44px;
+  cursor:pointer;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.update-btn:hover{background:rgba(255,255,255,.14);color:#fff}
+.update-btn:active{transform:scale(.97)}
 
 /* ── MAIN CONTENT ── */
 .main-content{display:block;width:100%;overflow-x:hidden;background:var(--paper)}
@@ -679,7 +693,7 @@ document.addEventListener('DOMContentLoaded', () => {
     </div>
     <div class="sidebar-list" id="sidebar-list">
       APF·Monitor ist eine redaktionell kuratierte Fachübersicht für die ambulante Pflege. Ausgewählte Primärquellen werden täglich automatisiert geprüft. Bei einer echten inhaltlichen Änderung wird der betroffene Beitrag automatisiert aktualisiert — ausschließlich anhand der geprüften Primärquelle, ohne eigene Bewertung, Meinung oder Spekulation, immer mit Quellenangabe und nachvollziehbar in der Versionshistorie. Alle Angaben entstanden auf Basis öffentlich zugänglicher Primärquellen (DNQP, RKI, AWMF, MD-Bund u. a.), siehe Quellenangabe je Beitrag.
-      <div style="margin-top:1rem;padding-top:.75rem;border-top:1px solid #1e1e1a;display:flex;align-items:center;justify-content:space-between;gap:.6rem">
+      <div style="margin-top:1rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between;gap:.6rem">
         <span style="font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.05em;text-transform:uppercase;color:#aaa;">🔔 Push-Benachrichtigungen</span>
         <label class="switch" aria-label="Push-Benachrichtigungen">
           <input type="checkbox" id="push-toggle-input" onchange="togglePushSubscription(this)">
@@ -687,11 +701,15 @@ document.addEventListener('DOMContentLoaded', () => {
         </label>
       </div>
       <div id="push-status" style="margin-top:.4rem;font-size:.56rem;color:#555;"></div>
+      <button type="button" class="update-btn" onclick="location.reload(true)">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        Seite aktualisieren
+      </button>
     </div>
     <div class="sidebar-footer">
       APF·Monitor
       <!-- Legal Links -->
-      <div style="margin-top:1.1rem;padding-top:.75rem;border-top:1px solid #1e1e1a;display:flex;flex-wrap:wrap;gap:.3rem .6rem">
+      <div style="margin-top:1.1rem;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.12);display:flex;flex-wrap:wrap;gap:.3rem .6rem">
         <button onclick="openLegal('impressum')" style="font-family:'JetBrains Mono',monospace;font-size:.52rem;letter-spacing:.06em;text-transform:uppercase;background:transparent;border:none;color:#333;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;">Impressum</button>
         <span style="color:#252520;font-size:.5rem;line-height:1.9">·</span>
         <button onclick="openLegal('agb')" style="font-family:'JetBrains Mono',monospace;font-size:.52rem;letter-spacing:.06em;text-transform:uppercase;background:transparent;border:none;color:#333;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent;">AGB</button>
