@@ -1018,7 +1018,7 @@ function renderJournal(data) {
     <div class="summary-stat"><span class="stat-num">${data.stat_studies||'—'}</span><span class="stat-label">Ausgewertete Quellen</span></div>
     <div class="summary-stat"><span class="stat-num">${data.stat_findings||16}</span><span class="stat-label">Erkenntnisse</span></div>
     <div class="summary-stat"><span class="stat-num">${data.stat_sources||'—'}</span><span class="stat-label">Fachorganisationen</span></div>
-    <div class="summary-stat"><span class="stat-num">9</span><span class="stat-label">Pflegekategorien</span></div>`;
+    <div class="summary-stat"><span class="stat-num">${CATEGORIES.length}</span><span class="stat-label">Pflegekategorien</span></div>`;
   cont.appendChild(bar);
 }
 
