@@ -166,12 +166,18 @@
   Verhandlungsstand (1. Lesung 05.11.2026 + Anhörung 25.11.2026, Primärquelle
   bundestag.de) — Opposition/Sachverständigen-Kritik + von Minister Linnemann
   selbst angekündigte Nachbesserung bei Entlastungsbetrag/Verhinderungspflege.
-- **Noch offen in der Agentenkette:** `accessibility-a11y`
-  (neue UI-Elemente: Toggle-Switch/Zahnrad-Panel/Scroll-Button Kontrast +
-  Touch-Targets), `business-finance` (Abo-Preismodell-Konsistenz),
-  `quality-management` (Prozess/Doku-Vollständigkeit dieser sehr langen
-  Session), `product-acceptance` (ganzheitliche Schlussabnahme nach den
-  heutigen strukturellen Änderungen).
+- **accessibility-a11y (1 Kontrast-Fail + 4 Touch-Target-Unterschreitungen,
+  alle behoben):** `#status-bar`-Textfarbe war 2,59:1 (FAIL) → `var(--rule)`
+  7,93:1. Touch-Targets (`.ham-btn`/`.settings-btn`/`.font-ctrl button`/
+  `#scroll-top-btn`/`.switch`) von 38x38/32x32/42x42/42x24 auf 44x44px
+  angehoben — beim Toggle-Switch per unsichtbarem Tap-Padding um den
+  unveränderten visuellen 42x24-Track. Alle 13 übrigen geprüften
+  Kontrastkombinationen bereits PASS (teils 8-17:1 Puffer).
+- **Noch offen in der Agentenkette:** `business-finance`
+  (Abo-Preismodell-Konsistenz), `quality-management`
+  (Prozess/Doku-Vollständigkeit dieser sehr langen Session),
+  `product-acceptance` (ganzheitliche Schlussabnahme nach den heutigen
+  strukturellen Änderungen).
 
 ## Nachtrag 2026-12-04 (2) — Zeitungsstil-Redesign umgesetzt + Update-Banner-Bug behoben
 - René-Entscheidung aus dem Mockup-Vergleich: Variante A (mehrspaltiges
