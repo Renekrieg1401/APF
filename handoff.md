@@ -152,8 +152,21 @@
   PNOG-"Schwerpunkt"-Kurzzeile um konkretes Stichwort (Verhinderungspflege-
   Ablösung) ergänzt — Volltext war bereits vorher vollständig in der PNOG-
   Rubrik vorhanden, nur die Kurzübersicht war zu knapp.
-- **Noch offen in der Agentenkette:** `legal-compliance` (PNOG/BEEP/Pflege-
-  mindestlohn-Fakteninhalte unabhängig gegenprüfen), `accessibility-a11y`
+- **legal-compliance (4 echte Funde behoben):** PNOG-Verfahrensstand UND
+  alle 5 Budgetzahlen (§§36-39/45b) direkt gegen den PNOG-Referentenentwurf-
+  PDF-Volltext bestätigt (nicht nur Sekundärquelle). BEEP-Verkündungskette
+  bestätigt. 4 Funde behoben: (1) Pflegemindestlohn-Bereitschaftsdienst-
+  Aussage war irreführend (§2 Abs.5: erst ab 64 Std./Monat volles
+  Pflegemindestentgelt, darunter nur allgemeiner Mindestlohn), (2) Impressum
+  zitierte veraltetes § 5 TMG statt § 5 DDG, (3) veraltetes § 55 Abs.2 RStV
+  statt § 18 MStV, (4) echter Widerspruch: AGB behaupteten "keine
+  automatisierte Recherche" während die Datenschutzerklärung die reale
+  Crawler-/Cloud-Routine beschreibt — AGB-Text an die Realität angepasst.
+  Zusätzlich auf René-Fund hin: neuer PNOG-Beitrag mit echtem
+  Verhandlungsstand (1. Lesung 05.11.2026 + Anhörung 25.11.2026, Primärquelle
+  bundestag.de) — Opposition/Sachverständigen-Kritik + von Minister Linnemann
+  selbst angekündigte Nachbesserung bei Entlastungsbetrag/Verhinderungspflege.
+- **Noch offen in der Agentenkette:** `accessibility-a11y`
   (neue UI-Elemente: Toggle-Switch/Zahnrad-Panel/Scroll-Button Kontrast +
   Touch-Targets), `business-finance` (Abo-Preismodell-Konsistenz),
   `quality-management` (Prozess/Doku-Vollständigkeit dieser sehr langen
