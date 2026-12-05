@@ -166,6 +166,20 @@
   Verhandlungsstand (1. Lesung 05.11.2026 + Anhörung 25.11.2026, Primärquelle
   bundestag.de) — Opposition/Sachverständigen-Kritik + von Minister Linnemann
   selbst angekündigte Nachbesserung bei Entlastungsbetrag/Verhinderungspflege.
+- **Nachtrag (bisher nur Commit-Message/Code-Kommentar, hier nachgeholt):**
+  René-Direktive 2026-12-04 "mache jetzt alles offen" — `isProUser()`
+  (`index.html`) liefert seither hartcodiert `true`, Pro-Gating-Infrastruktur
+  bleibt im Code erhalten und reaktivierbar. Kein Checkout-Button im
+  Frontend, keine Preisanzeige im sichtbaren Content — kein täuschender CTA
+  (business-finance-bestätigt).
+- **business-finance (Preismodell-Konsistenz, 1 Fund behoben):** 3,75€/Monat,
+  keine Mindestlaufzeit, 14-Tage-Widerruf — stimmt mit dokumentiertem Modell
+  überein. Fund: `server/index.js`-Kopfkommentar behauptete weiterhin "NICHT
+  deployt, NICHT live", obwohl `apf-api.service` (derselbe Prozess, für Push)
+  bereits live läuft — nur der Stripe-/Abo-Teil ist mangels Key inaktiv.
+  Kommentar korrigiert. Offen (kein Blocker, da kein Checkout-Button
+  existiert): AGB enthalten noch keine Widerrufsbelehrung/Preis-Klausel —
+  vor einem echten Stripe-Go-Live nachzuholen, nicht vorher.
 - **accessibility-a11y (1 Kontrast-Fail + 4 Touch-Target-Unterschreitungen,
   alle behoben):** `#status-bar`-Textfarbe war 2,59:1 (FAIL) → `var(--rule)`
   7,93:1. Touch-Targets (`.ham-btn`/`.settings-btn`/`.font-ctrl button`/

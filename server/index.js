@@ -1,5 +1,10 @@
 // APF·Monitor Subscription-Bridge — Scaffold, analog careinsight/server/index.js
-// Status: NICHT deployt, NICHT live — läuft nur mit echtem STRIPE_SECRET_KEY (s. .env.example).
+// Status (business-finance-Fund 2026-12-05): Dieser Prozess LÄUFT bereits live
+// als systemd-Service `apf-api.service` (für die Push-Benachrichtigungen) —
+// NUR der Stripe-/Abo-Teil ist weiterhin inaktiv, da kein STRIPE_SECRET_KEY
+// gesetzt ist (Zahlungs-Routen liefern 503, s. unten). Kein Checkout-Button
+// im Frontend, also keine Irreführung von Besuchern — aber dieser Kommentar
+// war zuvor pauschal "nicht deployt/nicht live" und damit stale.
 // Offen (René-Entscheidung, bewusst NICHT eigenmächtig entschieden):
 //   1) Was genau steckt hinter dem Abo? (APF·Monitor ist statisch/eingefroren — Abo-Wert noch unklar)
 //   2) Mindestlaufzeit? Hier bewusst OHNE Mindestlaufzeit voreingestellt (monatlich kündbar) —
