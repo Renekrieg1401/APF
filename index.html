@@ -138,7 +138,7 @@ button, a, [role="button"] {
   background:#1e1e1a;border:1px solid #333;
   color:#888;cursor:pointer;
   padding:.45rem .6rem;font-size:.9rem;line-height:1;
-  flex-shrink:0;min-width:38px;min-height:38px;
+  flex-shrink:0;min-width:44px;min-height:44px;
   align-items:center;justify-content:center;
   transition:background .15s,color .15s;border-radius:2px;
   -webkit-tap-highlight-color:transparent;
@@ -146,20 +146,20 @@ button, a, [role="button"] {
 .ham-btn:hover,.ham-btn:active{background:#333;color:#fff}
 /* Schriftgröße (Einstellungen) — 1:1-Mechanik nach pflege-faktencheck.de übernommen */
 .settings-wrap{position:relative;flex-shrink:0}
-.settings-btn{display:flex;align-items:center;justify-content:center;background:#1e1e1a;border:1px solid #333;color:#888;cursor:pointer;padding:.45rem .6rem;min-width:38px;min-height:38px;border-radius:2px;transition:background .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.settings-btn{display:flex;align-items:center;justify-content:center;background:#1e1e1a;border:1px solid #333;color:#888;cursor:pointer;padding:.45rem .6rem;min-width:44px;min-height:44px;border-radius:2px;transition:background .15s,color .15s;-webkit-tap-highlight-color:transparent}
 .settings-btn:hover,.settings-btn[aria-expanded="true"]{background:#333;color:#fff}
 .settings-panel{position:absolute;top:calc(100% + 8px);right:0;z-index:150;min-width:190px;background:var(--card-bg);border:1px solid var(--rule);box-shadow:0 8px 24px rgba(0,0,0,.4);padding:.8rem}
 .settings-row{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
 .settings-label{font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .font-ctrl{display:flex;gap:2px;background:var(--paper);border:1px solid var(--rule);border-radius:99px;padding:2px}
-.font-ctrl button{font-family:'Playfair Display',serif;font-weight:700;font-size:.75rem;color:var(--muted);background:transparent;border:0;border-radius:99px;min-width:32px;min-height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.font-ctrl button{font-family:'Playfair Display',serif;font-weight:700;font-size:.75rem;color:var(--muted);background:transparent;border:0;border-radius:99px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .font-ctrl button:hover{background:var(--tag-bg);color:var(--ink)}
 .font-ctrl button:active{transform:scale(.92)}
 
 /* Toggle-Switch (Push-Benachrichtigungen) */
-.switch{position:relative;display:inline-block;width:42px;height:24px;flex-shrink:0}
+.switch{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;flex-shrink:0}
 .switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
-.switch-track{position:absolute;inset:0;background:#333;border:1px solid #444;border-radius:99px;transition:background .18s}
+.switch-track{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:24px;background:#333;border:1px solid #444;border-radius:99px;transition:background .18s}
 .switch-track::before{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;background:#888;border-radius:50%;transition:transform .18s,background .18s}
 .switch input:checked + .switch-track{background:var(--accent)}
 .switch input:checked + .switch-track::before{transform:translateX(18px);background:#fff}
@@ -188,7 +188,7 @@ button, a, [role="button"] {
 #status-bar{
   font-family:'JetBrains Mono',monospace;
   font-size:clamp(.52rem,.72vw,.6rem);
-  color:#555;letter-spacing:.05em;
+  color:var(--rule);letter-spacing:.05em;
   flex:1;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   text-align:center;
@@ -341,7 +341,7 @@ button, a, [role="button"] {
 #scroll-top-btn{
   position:fixed;left:1rem;
   bottom:calc(1rem + env(safe-area-inset-bottom,0px));
-  z-index:9998;width:42px;height:42px;border-radius:50%;
+  z-index:9998;width:44px;height:44px;border-radius:50%;
   background:var(--ink);color:var(--paper);border:1px solid #333;
   display:flex;align-items:center;justify-content:center;cursor:pointer;
   box-shadow:0 4px 16px rgba(0,0,0,.4);
