@@ -332,3 +332,9 @@ eingefrorenem Inhalt unklar) und zur ursprünglichen 30%-Vermeidungsfrage
 (Store+IAP bedeutet in der Regel genau die Provision, die vermieden werden
 sollte) — Rückfrage an René lief parallel zum Bugfix, Antwort/Entscheidung
 steht zum Zeitpunkt dieses Handoffs noch aus.
+
+## Automatisierter Tagescheck (Cloud-Routine) — 2026-12-12
+- **PNOG:** BMG-Verfahrensseite (Stand 11.12.2026) nennt neu „Bundestag 2./3. Lesung: 11.12.2026"; Bundesrat-2.-Durchgang/Verkündung ohne Datum. Beitrag „PNOG: Bundestag …" (Titel/summary/source/teaser/date) aktualisiert, `enacted:false` unverändert. Budget-Beitrag nicht angefasst (kein Beleg für geänderte Beträge).
+- BEEP: kein belegter Abschluss eines Umsetzungsvertrags gefunden — unverändert.
+- Pflegemindestlohn: 7. PflegeArbbV (BGBl. 2026 I Nr. 58) unverändert, keine Nachfolgeverordnung — unverändert.
+- QPR: neueste Fassung weiterhin 30.07.2026 — unverändert.
