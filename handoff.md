@@ -338,3 +338,7 @@ steht zum Zeitpunkt dieses Handoffs noch aus.
 - BEEP: kein belegter Abschluss eines Umsetzungsvertrags gefunden — unverändert.
 - Pflegemindestlohn: 7. PflegeArbbV (BGBl. 2026 I Nr. 58) unverändert, keine Nachfolgeverordnung — unverändert.
 - QPR: neueste Fassung weiterhin 30.07.2026 — unverändert.
+
+## Automatisierter Tagescheck (Cloud-Routine) — 2026-12-12 (Nachtrag, auf René-Rückfrage)
+- **PNOG-Inhalt:** Bundestag-hib-Meldung vom 09.12.2026 (primär, vollständig gelesen): Gesundheitsausschuss billigte PNOG mit 39 Koalitions-Änderungen — „Erhalt der Verhinderungspflege", „Bestandsschutz für Pflegegrad 1 in Bezug auf den Entlastungsbetrag". In PNOG-Beitrag, Featured-Block, Anhörungs- und Budget-Beitrag ergänzt. **Bewusst NICHT übernommen** (nur Blogs/KI-Zusammenfassung, nicht wörtlich primär belegt): Abstimmung 305/269/1, Staffelbeträge Verhinderungspflege, 393 €/Quartal Entlastungsbetrag, Pflegebegleitung ab Juli 2028, Sozialraumbudget-Wegfall. Nachtragen, sobald Bundestag-Plenarprotokoll/Gesetzestext vorliegt.
+- BEEP: BMG-Seite ohne Hinweis auf Umsetzungsverträge. Pflegemindestlohn/QPR: Zweitprüfung am 12.12. nicht möglich (gesetze-im-internet 503, aok.de/vdek.de nicht freigegeben); Erstprüfung am selben Tag ergab keine Änderung.
