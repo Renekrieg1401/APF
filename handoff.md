@@ -350,3 +350,4 @@ steht zum Zeitpunkt dieses Handoffs noch aus.
 ## Automatisierter Tagescheck (Cloud-Routine) — 2026-12-19
 - **PNOG:** Erstlauf übersah den Bundesrat-Beschluss (BMG-Seite noch Stand 11.12.2026). Auf René-Hinweis nachrecherchiert: Bundesrat hat das PNOG am 18.12.2026 gebilligt, Vermittlungsausschuss nicht angerufen (AOK G+G-Update 18.12.2026, sekundär; Bundesrat.de 503; BMG-Seite noch ohne Eintrag). Beitrag "PNOG: Bundesrat billigt…" + Featured aktualisiert. `enacted` bleibt `false` (keine BGBl.-Verkündung belegt). Budget-Beträge unverändert (Endfassung nicht primärbelegt). TODO: BGBl.-Verkündung + Primärquelle nachziehen.
 - BEEP, Pflegemindestlohn (7. PflegeArbbV unverändert), QPR (Fassung 30.07.2026 aktuell): keine Änderung.
+- Nachzug 2026-12-19: Budget-Beitrag (Hinweis Stand 19.12.), Erklär-Beitrag und `stat_category` auf Bundesrat-Billigung 18.12.2026 angepasst; `enacted` weiter `false`.
