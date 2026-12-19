@@ -346,3 +346,7 @@ steht zum Zeitpunkt dieses Handoffs noch aus.
 ## Neue Rubrik „Digitalisierung" (`digital`) — 2026-12-12 (René-Auftrag, Cloud-Session)
 - Neue Kategorie `digital` (Icon 💻, „TI · elektronische Abrechnung") mit 1 Beitrag: § 105 Abs. 3 SGB XI (elektronische Abrechnung, Pflicht knüpft an TI-Anbindung + Meldung an Pflegekasse + 3 Monate). Quelle: gesetze-im-internet.de, wörtlich gelesen 12.12.2026. Playwright: 0 Konsolenfehler.
 - **Bewusst NICHT eingetragen (primär nicht belegt):** KIM-Pflicht ab 01.10.2027 / Übergang bis 30.09.2027 (nur AOK-Sekundärseite), TI-Pauschale, Sanktionen. § 106b SGB XI war nicht abrufbar (503), gkv-spitzenverband.de/gematik.de nicht freigegeben. Nachtragen, sobald Primärquellen erreichbar sind.
+
+## Automatisierter Tagescheck (Cloud-Routine) — 2026-12-19
+- **PNOG:** Erstlauf übersah den Bundesrat-Beschluss (BMG-Seite noch Stand 11.12.2026). Auf René-Hinweis nachrecherchiert: Bundesrat hat das PNOG am 18.12.2026 gebilligt, Vermittlungsausschuss nicht angerufen (AOK G+G-Update 18.12.2026, sekundär; Bundesrat.de 503; BMG-Seite noch ohne Eintrag). Beitrag "PNOG: Bundesrat billigt…" + Featured aktualisiert. `enacted` bleibt `false` (keine BGBl.-Verkündung belegt). Budget-Beträge unverändert (Endfassung nicht primärbelegt). TODO: BGBl.-Verkündung + Primärquelle nachziehen.
+- BEEP, Pflegemindestlohn (7. PflegeArbbV unverändert), QPR (Fassung 30.07.2026 aktuell): keine Änderung.
